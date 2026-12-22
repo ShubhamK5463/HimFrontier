@@ -1,4 +1,6 @@
-# HimFrontier
+<p align="center">
+  <img src="title.png" alt="Himfrontier">
+</p>
 
 A news platform covering Indian Defence, Cyber Security and World Affairs, built with Flask, SQLAlchemy and PostgreSQL (Neon).
 
