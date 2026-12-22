@@ -41,6 +41,10 @@ The platform provides an organized space for exploring **defence developments, c
 
 ```
 ├── run.py               # Entry point
+├── screenshots/
+│   ├── output1.png
+│   ├── output2.png
+│   └── output3.png
 ├── app/
 │   ├── __init__.py      # App factory, admin login, image upload
 │   ├── blueprints/      # Routes
@@ -51,6 +55,22 @@ The platform provides an organized space for exploring **defence developments, c
 ├── migrations/          # Alembic scripts
 └── migrations_sql/      # Older SQL files, for reference
 ```
+
+---
+
+## Website Preview
+
+<p align="center">
+  <img src="screenshots/output1.png" alt="HimFrontier - Explore News by Region" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/output2.png" alt="HimFrontier - Top News" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/output3.png" alt="HimFrontier - Cyber News" width="100%">
+</p>
 
 ---
 ## Installation & Setup
