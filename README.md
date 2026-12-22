@@ -79,7 +79,7 @@ The platform provides an organized space for exploring **defence developments, c
 
 - Python 3.10+
 - A PostgreSQL database with SSL enabled (the app requires `sslmode=require`; Neon works out of the box)
-- `libmagic` (Debian/Ubuntu: `sudo apt install libmagic1`, macOS: `brew install libmagic`)
+- `libmagic`
 
 ### 1. Clone and install
 
@@ -124,8 +124,6 @@ flask --app run:app shell
 ```bash
 python run.py
 ```
-
-Open http://localhost:5000. The admin panel is at `/login`. A new database is empty, so add content there.
 
 ---
 ## Environment variables
