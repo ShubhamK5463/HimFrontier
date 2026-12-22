@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}HimFrontier — Defence & Geopolitical Intelligence{% endblock %}
+
+{% block content %}
+
+  {# ── Globe / Map Section ────────────────────────────────────── #}
+  {% include "partials/globe_section.html" %}
+
+  {# ── Photo Strip ────────────────────────────────────────────── #}
+  {% include "partials/photo_strip.html" %}
+
+  {# ── Top News (Hero + Grid) ─────────────────────────────────── #}
+  {% include "partials/top_news.html" %}
+
+  {# ── Indian Defence (Tabbed) ────────────────────────────────── #}
+  {% include "partials/indian_defence_section.html" %}
+
+  {# ── Video Section ──────────────────────────────────────────── #}
+  {% include "partials/video_section.html" %}
+
+  {# ── World News ─────────────────────────────────────────────── #}
+  {% include "partials/world_news.html" %}
+
+  {# ── Cyber News ─────────────────────────────────────────────── #}
+  {% include "partials/cyber_news.html" %}
+
+{% endblock %}

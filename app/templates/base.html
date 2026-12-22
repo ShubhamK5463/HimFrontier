@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}HimFrontier{% endblock %}</title>
+
+  {# ── Google Fonts ──────────────────────────────────────────── #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+
+  {# ── Favicons ──────────────────────────────────────────────── #}
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+  <meta name="theme-color" content="#121212">
+
+  {# ── Site Stylesheet ───────────────────────────────────────── #}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+  {# ── Page-specific head additions ─────────────────────────── #}
+  {% block extra_head %}{% endblock %}
+</head>
+<body style="display:flex; flex-direction:column; min-height:100vh;">
+
+  {# ── Navigation ────────────────────────────────────────────── #}
+  {% include "partials/navbar.html" %}
+  {% include "partials/mobile_nav.html" %}
+
+  {# ── Main Page Content ─────────────────────────────────────── #}
+  <div style="flex:1;">
+    {% block content %}{% endblock %}
+  </div>
+
+  {# ── Footer ───────────────────────────────────────────────── #}
+  {% include "partials/footer.html" %}
+
+  {# ── Global JavaScript ─────────────────────────────────────── #}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  {# ── Page-specific scripts ─────────────────────────────────── #}
+  {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

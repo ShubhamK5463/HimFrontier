@@ -1,0 +1,232 @@
+<!-- ════════════ 1. CINEMATIC HERO ════════════ -->
+<section class="hero-cinematic">
+  <div class="hero-cinematic-bg"></div>
+  <div class="container hero-cinematic-inner">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-bar"></div>
+      <span class="hero-eyebrow-text">Indian Defence · Live Coverage</span>
+    </div>
+    <h1 class="hero-headline">
+      Guarding Every<br>
+      <span>Frontier.</span>
+    </h1>
+    <p class="hero-sub">Real-time intelligence on India's Army, Navy, Air Force, DRDO, and strategic posture — from the Himalayas to the Indian Ocean.</p>
+    <div class="hero-actions">
+      <a href="#latest" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Featured Intel
+      </a>
+      <a href="#dispatches" class="btn-outline">Explore Branches →</a>
+    </div>
+  </div>
+  <div class="hero-stats-row">
+    <div class="hero-stat-box"><div class="hero-stat-num">1.4M</div><div class="hero-stat-lbl">Active Personnel</div></div>
+    <div class="hero-stat-box"><div class="hero-stat-num">₹6.21L Cr</div><div class="hero-stat-lbl">Defence Budget FY26</div></div>
+    <div class="hero-stat-box"><div class="hero-stat-num">₹38K+ Cr</div><div class="hero-stat-lbl">Exports FY25</div></div>
+    <div class="hero-stat-box"><div class="hero-stat-num">Live</div><div class="hero-stat-lbl">Updates</div></div>
+  </div>
+</section>
+
+<!-- ════════════ 2. BRANCH COMMAND STRIP ════════════ -->
+<section class="branch-strip" id="branches">
+  <div class="container">
+    <div class="branch-strip-inner">
+      <div class="branch-pill active" data-branch="Indian Army">
+        <div class="branch-icon">
+          <img src="{{ url_for('static', filename='images/Army.svg') }}" width="20" height="20" alt="Indian Army">
+        </div>
+        <div class="branch-info">
+          <div class="branch-name">Indian Army</div>
+          <div class="branch-tag">Ground Forces · Border Operations</div>
+        </div>
+      </div>
+      <div class="branch-pill" data-branch="Indian Navy">
+        <div class="branch-icon">
+          <img src="{{ url_for('static', filename='images/Navy.svg') }}" width="20" height="20" alt="Indian Navy">
+        </div>
+        <div class="branch-info">
+          <div class="branch-name">Indian Navy</div>
+          <div class="branch-tag">Maritime Dominance · Indo-Pacific</div>
+        </div>
+      </div>
+      <div class="branch-pill" data-branch="Indian Air Force">
+        <div class="branch-icon">
+          <img src="{{ url_for('static', filename='images/Airforce.svg') }}" width="20" height="20" alt="Indian Air Force">
+        </div>
+        <div class="branch-info">
+          <div class="branch-name">Indian Air Force</div>
+          <div class="branch-tag">Aerospace Power · Multi-Domain</div>
+        </div>
+      </div>
+      <div class="branch-pill" data-branch="DRDO">
+        <div class="branch-icon">
+          <img src="{{ url_for('static', filename='images/Drdo.svg') }}" width="20" height="20" alt="DRDO">
+        </div>
+        <div class="branch-info">
+          <div class="branch-name">DRDO & R&D</div>
+          <div class="branch-tag">Indigenous Technology · Innovation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 3. MAGAZINE FEATURED GRID ════════════ -->
+<section class="magazine-section" id="latest">
+  <div class="container">
+    <div class="magazine-header">
+      <div>
+        <div class="section-label">
+          <div class="section-label-bar"></div>
+          <span class="section-label-text">Top News</span>
+        </div>
+        <div class="section-title-lg">Featured Coverage</div>
+      </div>
+    </div>
+    <div class="mag-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<!-- ════════════ 4. INTEL SCORECARD ════════════ -->
+<section class="intel-strip">
+  <div class="container">
+    <div class="section-label" style="margin-bottom:28px;">
+      <div class="section-label-bar"></div>
+      <span class="section-label-text">Defence at a Glance · FY2026</span>
+    </div>
+    <div class="intel-grid">
+      <div class="intel-card intel-card-army">
+        <div class="intel-card-icon">
+          <img src="{{ url_for('static', filename='images/Army.svg') }}"  alt="Indian Army">
+        </div>
+        <div class="intel-card-branch">Indian Army</div>
+        <div class="intel-card-stat">1.23M</div>
+        <div class="intel-card-desc">Active duty personnel — world's second-largest standing army with 3,500+ tanks and 300+ helicopters.</div>
+        <div class="intel-card-bg">
+          <img src="{{ url_for('static', filename='images/Army.svg') }}"  alt="">
+        </div>
+      </div>
+      <div class="intel-card intel-card-navy">
+        <div class="intel-card-icon">
+          <img src="{{ url_for('static', filename='images/Navy.svg') }}"  alt="Indian Navy">
+        </div>
+        <div class="intel-card-branch">Indian Navy</div>
+        <div class="intel-card-stat">150+</div>
+        <div class="intel-card-desc">Vessels including 2 aircraft carriers, 17 submarines, and 130+ surface combatants patrolling the IOR.</div>
+        <div class="intel-card-bg">
+          <img src="{{ url_for('static', filename='images/Navy.svg') }}"  alt="">
+        </div>
+      </div>
+      <div class="intel-card intel-card-air">
+        <div class="intel-card-icon">
+          <img src="{{ url_for('static', filename='images/Airforce.svg') }}"  alt="Indian Air Force">
+        </div>
+        <div class="intel-card-branch">Indian Air Force</div>
+        <div class="intel-card-stat">2,100+</div>
+        <div class="intel-card-desc">Aircraft including Rafale, Su-30MKI, Tejas, C-17s and advanced AWACS platforms across 60+ bases.</div>
+        <div class="intel-card-bg">
+          <img src="{{ url_for('static', filename='images/Airforce.svg') }}"  alt="">
+        </div>
+      </div>
+      <div class="intel-card intel-card-cyber">
+        <div class="intel-card-icon">
+          <img src="{{ url_for('static', filename='images/Shield.svg') }}"  alt="Exports & Industry">
+        </div>
+        <div class="intel-card-branch">Exports &amp; Industry</div>
+        <div class="intel-card-stat">₹38K Cr</div>
+        <div class="intel-card-desc">Record defence exports in FY2025 — BrahMos, Tejas, Akash SAM systems reaching 85+ partner nations.</div>
+        <div class="intel-card-bg">
+          <img src="{{ url_for('static', filename='images/Shield.svg') }}"  alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 5. TIMELINE ARTICLE FEED + SIDEBAR ════════════ -->
+<section class="timeline-section" id="dispatches">
+  <div class="container">
+    <div class="timeline-layout">
+      <!-- Main Feed -->
+      <div class="timeline">
+        <div class="section-label" style="margin-bottom:16px;">
+          <div class="section-label-bar"></div>
+          <span class="section-label-text">Latest Dispatches</span>
+        </div>
+
+        <div class="dispatch-filters" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
+          <button class="dispatch-filter active" data-filter="all">All</button>
+          <button class="dispatch-filter" data-filter="Indian Army">Indian Army</button>
+          <button class="dispatch-filter" data-filter="Indian Navy">Indian Navy</button>
+          <button class="dispatch-filter" data-filter="Indian Air Force">Indian Air Force</button>
+          <button class="dispatch-filter" data-filter="DRDO">DRDO</button>
+        </div>
+
+        <div id="dispatch-feed"></div>
+
+        <!-- Dispatch Pagination — world news style -->
+        <div class="dispatch-pagination">
+          <!-- Desktop: First/Prev/Next/Last with labels -->
+          <button class="dispatch-page-btn" id="dispatch-first" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+            <span class="btn-label">First</span>
+          </button>
+          <button class="dispatch-page-btn" id="dispatch-prev" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            <span class="btn-label">Prev</span>
+          </button>
+          <!-- Mobile: icon-only arrows -->
+          <button class="dispatch-page-btn dispatch-page-btn--icon" id="dispatch-first-icon" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="11 18 5 12 11 6"/><polyline points="18 18 12 12 18 6"/></svg>
+          </button>
+          <button class="dispatch-page-btn dispatch-page-btn--icon" id="dispatch-prev-icon" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="dispatch-page-numbers" id="dispatch-pages"></div>
+          <button class="dispatch-page-btn dispatch-page-btn--icon" id="dispatch-next-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="dispatch-page-btn dispatch-page-btn--icon" id="dispatch-last-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 18 12 12 6 6"/><polyline points="13 18 19 12 13 6"/></svg>
+          </button>
+          <button class="dispatch-page-btn" id="dispatch-next">
+            <span class="btn-label">Next</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="dispatch-page-btn" id="dispatch-last">
+            <span class="btn-label">Last</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 17 11 12 6 7"/><polyline points="13 17 18 12 13 7"/></svg>
+          </button>
+        </div>
+        <p class="dispatch-pagination-info" id="dispatch-pagination-info"></p>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="tl-sidebar">
+        <!-- Trending -->
+        <div class="sidebar-block">
+          <div class="sidebar-block-head">
+            <span class="sidebar-block-head-text">Trending Now</span>
+          </div>
+          <div id="trending-list"></div>
+        </div>
+
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 7. EXPERT VOICES ════════════ -->
+<section class="voices-section">
+  <div class="container">
+    <div class="section-label" style="margin-bottom:28px;">
+      <div class="section-label-bar"></div>
+      <span class="section-label-text">Expert Voices</span>
+    </div>
+    <div class="section-title-lg" style="margin-bottom:32px;">What Defence Analysts Are Saying</div>
+    <div class="voices-grid" id="expertVoicesGrid">
+      <!-- populated by JS from /api/expert-voices -->
+    </div>
+  </div>
+</section>

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}World News — HimFrontier{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/world_news.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  <!-- ══════════ PAGE HERO ══════════ -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-hero-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      </div>
+      <div class="page-hero-text">
+        <div class="page-hero-eyebrow">Coverage · Analysis · Dispatch</div>
+        <h1 class="page-hero-title">World News</h1>
+        <p class="page-hero-sub">In-depth global reporting — geopolitics, conflict, diplomacy &amp; international affairs</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>World News</span>
+    </div>
+  </div>
+
+  <!-- ══════════ MAIN CONTENT ══════════ -->
+  <main class="wn-page">
+    <div class="wn-page-inner">
+
+      <!-- ── MAIN COLUMN ── -->
+      <div class="wn-main-col">
+
+        <!-- Lead Story — populated by world_news.js -->
+        <div id="lead-story" style="margin-bottom:28px;">
+          <div class="wn-lead-skeleton" style="min-height:340px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);border-radius:8px;">
+            <span style="color:#888;font-size:14px;">Loading lead story…</span>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="wn-filter-bar">
+          <div class="wn-section-label">
+            <div class="wn-label-bar"></div>
+            <span class="wn-label-text">World News</span>
+          </div>
+        </div>
+
+        <p class="wn-results-count" id="results-count">Showing <span>1–8</span> of <span>64</span> stories</p>
+
+        <!-- Articles -->
+        <div class="wn-articles" id="articles-container">
+          <!-- Dynamically rendered by JS -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="wn-pagination" id="pagination"></div>
+        <p class="wn-pagination-info" id="pagination-info"></p>
+
+      </div>
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="wn-sidebar">
+
+        <!-- Trending Topics -->
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-head">
+            <div class="sidebar-widget-bar"></div>
+            <span class="sidebar-widget-title">Trending Now</span>
+          </div>
+          <div class="sidebar-widget-body" style="padding:0 16px 4px;">
+            <!-- Trending list populated by world_news.js -->
+            <div class="trending-list" id="sidebar-trending-list">
+              <div style="padding:24px 0;text-align:center;color:#888;font-size:13px;">Loading…</div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{{ url_for('static', filename='js/world_news.js') }}"></script>
+{% endblock %}

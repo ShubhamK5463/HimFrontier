@@ -1,0 +1,662 @@
+{% extends "base.html" %}
+
+{% block title %}Search — HimFrontier{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* ── Search page layout ──────────────────────────────────────── */
+  .search-page {
+    max-width: 900px;
+    margin: 2.5rem auto 4rem;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .search-page-header {
+    margin-bottom: 2rem;
+  }
+
+  .search-page-header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  /* ── Inline search bar on results page ──────────────────────── */
+  .search-bar-row {
+    display: flex;
+    gap: 0;
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 600px;
+  }
+
+  .search-bar-row input {
+    flex: 1;
+    padding: 0.65rem 1rem;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: #fff;
+    color: var(--text);
+  }
+
+  .search-bar-row button {
+    padding: 0 1.1rem;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .search-bar-row button:hover { background: var(--accent); }
+
+  /* ── Status / count line ─────────────────────────────────────── */
+  .search-status {
+    margin: 1.25rem 0 1.5rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .search-status strong { color: var(--text); }
+
+  /* ── Result cards ────────────────────────────────────────────── */
+  .search-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .search-result-card {
+    display: flex;
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .search-result-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  }
+
+  .search-result-card:hover .src-title {
+    color: var(--accent);
+  }
+
+  .src-thumb {
+    width: 130px;
+    min-width: 130px;
+    height: 95px;
+    object-fit: cover;
+    background: #ddd;
+  }
+
+  .src-body {
+    padding: 0.8rem 1rem 0.8rem 0;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .src-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .src-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--accent);
+    padding: 0.18em 0.55em;
+    border-radius: 3px;
+  }
+
+  .src-tag.world   { background: #2980b9; }
+  .src-tag.army    { background: #27ae60; }
+  .src-tag.navy    { background: #1a5276; }
+  .src-tag.airforce{ background: #6c3483; }
+  .src-tag.drdo    { background: #7f8c8d; }
+  .src-tag.cyber   { background: #c0392b; }
+
+  .src-date {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .src-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 0.3rem;
+    transition: color 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .src-summary {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Empty / loading states ──────────────────────────────────── */
+  .search-empty {
+    text-align: center;
+    padding: 3.5rem 1rem;
+    color: var(--text-muted);
+  }
+
+  .search-empty svg {
+    width: 56px;
+    height: 56px;
+    stroke: #ccc;
+    margin-bottom: 1rem;
+  }
+
+  .search-empty h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .search-spinner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    padding: 2rem 0;
+  }
+
+  .spinner-ring {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #e5e5e5;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Pagination (world_news design) ─────────────────────────── */
+  .wn-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border, #e5e5e5);
+    flex-wrap: wrap;
+  }
+
+  .wn-page-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--white, #fff);
+    border: 1px solid var(--border, #e5e5e5);
+    color: var(--text, #222);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-body, inherit);
+    padding: 8px 18px;
+    border-radius: var(--radius, 4px);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .wn-page-btn svg { width: 14px; height: 14px; }
+
+  .wn-page-btn:hover:not(:disabled) {
+    background: var(--primary, #1a2a4a);
+    color: var(--white, #fff);
+    border-color: var(--primary, #1a2a4a);
+  }
+
+  .wn-page-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+  .wn-page-nums {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .wn-page-num {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white, #fff);
+    border: 1px solid var(--border, #e5e5e5);
+    color: var(--text, #222);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-body, inherit);
+    border-radius: var(--radius, 4px);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .wn-page-num:hover {
+    border-color: var(--primary, #1a2a4a);
+    color: var(--primary, #1a2a4a);
+  }
+
+  .wn-page-num.active {
+    background: var(--accent, #e63946);
+    color: var(--white, #fff);
+    border-color: var(--accent, #e63946);
+  }
+
+  .wn-page-ellipsis {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted, #888);
+    font-size: 14px;
+    cursor: default;
+  }
+
+  .wn-pagination-info {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted, #888);
+    margin-top: 10px;
+  }
+
+  .wn-pagination-info span { font-weight: 700; color: var(--text, #222); }
+
+  /* Mobile: icon-only arrows */
+  .wn-page-btn--icon { display: none; }
+
+  @media (max-width: 540px) {
+    .src-thumb { width: 90px; min-width: 90px; height: 80px; }
+    .src-title { font-size: 0.9rem; margin-bottom: 0.1rem; }
+    .search-bar-row input { font-size: 0.92rem; }
+    .src-tag { font-size: 0.55rem; padding: 0.13em 0.4em; }
+    .src-date { font-size: 0.68rem; }
+    .src-meta { gap: 0.35rem; margin-bottom: 0.2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .wn-pagination {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 20px 8px 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .wn-page-btn { display: none; }
+
+    .wn-page-btn--icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      background: var(--white, #fff);
+      border: 1px solid var(--border, #e5e5e5);
+      border-radius: var(--radius, 4px);
+      cursor: pointer;
+      color: var(--text, #222);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .wn-page-btn--icon svg { width: 16px; height: 16px; }
+
+    .wn-page-btn--icon:hover:not(:disabled) {
+      background: var(--primary, #1a2a4a);
+      color: var(--white, #fff);
+      border-color: var(--primary, #1a2a4a);
+    }
+
+    .wn-page-btn--icon:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .wn-page-nums { flex-wrap: nowrap; gap: 5px; }
+    .wn-page-num { width: 36px; height: 36px; font-size: 13px; flex-shrink: 0; }
+    .wn-pagination-info { font-size: 12px; padding: 0 4px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="search-page">
+  <form id="search-page-form" style="display:none;">
+    <input type="search" id="search-page-input" name="q" autocomplete="off">
+  </form>
+
+  <div class="search-status" id="search-status" hidden></div>
+
+  <div id="search-results-container">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Pagination -->
+  <div id="search-pagination" class="wn-pagination" style="display:none;"></div>
+  <div id="search-pagination-info" class="wn-pagination-info" style="display:none;"></div>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function () {
+  'use strict';
+
+  var PER_PAGE    = 24;
+  var ALL_RESULTS = [];
+  var currentPage = 1;
+  var currentQuery = '';
+
+  var form       = document.getElementById('search-page-form');
+  var input      = document.getElementById('search-page-input');
+  var status     = document.getElementById('search-status');
+  var container  = document.getElementById('search-results-container');
+  var pagination = document.getElementById('search-pagination');
+  var pagInfo    = document.getElementById('search-pagination-info');
+
+  /* ── Read ?q= from URL on load ──────────────────────────────── */
+  function getQueryParam() {
+    return new URLSearchParams(window.location.search).get('q') || '';
+  }
+
+  function setQueryParam(q) {
+    var url = new URL(window.location.href);
+    if (q) { url.searchParams.set('q', q); }
+    else   { url.searchParams.delete('q'); }
+    window.history.replaceState({}, '', url.toString());
+  }
+
+  /* ── Category label + CSS class ─────────────────────────────── */
+  function categoryClass(cat) {
+    var map = {
+      army: 'army', navy: 'navy', airforce: 'airforce',
+      drdo: 'drdo', cyber: 'cyber', world: 'world', world_news: 'world'
+    };
+    return map[cat] || '';
+  }
+
+  function categoryLabel(cat) {
+    var map = {
+      army: 'Army', navy: 'Navy', airforce: 'Air Force',
+      drdo: 'DRDO', cyber: 'Cyber', world: 'World', world_news: 'World News'
+    };
+    return map[cat] || cat;
+  }
+
+  /* ── Article link builder ────────────────────────────────────── */
+  function articleLink(item) {
+    var suffix = item.source === 'world_news' ? '?source=world_news' : '';
+    return '/article/' + item.id + suffix;
+  }
+
+  /* ── Escape HTML ─────────────────────────────────────────────── */
+  function esc(str) {
+    var map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+    return String(str || '').replace(/[&<>"']/g, function(m) { return map[m]; });
+  }
+
+  /* ── Highlight query terms ───────────────────────────────────── */
+  function highlight(text, q) {
+    if (!q) return esc(text);
+    var safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(' + safe + ')', 'gi');
+    return esc(text).replace(re, '<mark style="background:#fff3cd;padding:0 2px;border-radius:2px">$1</mark>');
+  }
+
+  /* ── Mobile detection ────────────────────────────────────────── */
+  function isMobile() {
+    return window.innerWidth <= 480;
+  }
+
+  /* ── Page range builders ─────────────────────────────────────── */
+  function buildPageRangeMobile(current, total) {
+    var WIN = 5, half = Math.floor(WIN / 2);
+    var start = current - half;
+    var end   = current + half;
+    if (start < 1)   { start = 1;     end = Math.min(WIN, total); }
+    if (end > total) { end = total;   start = Math.max(1, total - WIN + 1); }
+    var pages = [];
+    for (var i = start; i <= end; i++) pages.push(i);
+    return pages;
+  }
+
+  function buildPageRange(current, total) {
+    if (total <= 7) {
+      var arr = [];
+      for (var i = 1; i <= total; i++) arr.push(i);
+      return arr;
+    }
+    var pages = [1];
+    if (current > 3) pages.push('...');
+    for (var j = Math.max(2, current - 1); j <= Math.min(total - 1, current + 1); j++) {
+      pages.push(j);
+    }
+    if (current < total - 2) pages.push('...');
+    pages.push(total);
+    return pages;
+  }
+
+  /* ── Render one page of results ──────────────────────────────── */
+  function renderPage(page) {
+    var data  = ALL_RESULTS;
+    var start = (page - 1) * PER_PAGE;
+    var end   = Math.min(start + PER_PAGE, data.length);
+    var slice = data.slice(start, end);
+
+    if (!slice.length) {
+      container.innerHTML =
+        '<div class="search-empty">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">' +
+            '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>' +
+          '</svg>' +
+          '<h2>No results for &ldquo;' + esc(currentQuery) + '&rdquo;</h2>' +
+          '<p>Try different keywords or browse our categories.</p>' +
+        '</div>';
+      pagination.style.display = 'none';
+      pagInfo.style.display    = 'none';
+      return;
+    }
+
+    var cards = slice.map(function(item) {
+      var catClass = categoryClass(item.category);
+      var catLabel = categoryLabel(item.category);
+      var thumb = item.image_url
+        ? '<img class="src-thumb" src="' + esc(item.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+        : '<div class="src-thumb" style="background:#e5e5e5"></div>';
+      return (
+        '<a class="search-result-card" href="' + articleLink(item) + '">' +
+          thumb +
+          '<div class="src-body">' +
+            '<div class="src-meta">' +
+              '<span class="src-tag ' + catClass + '">' + esc(catLabel) + '</span>' +
+              '<span class="src-date">' + esc(item.pub_date) + '</span>' +
+            '</div>' +
+            '<div class="src-title">' + highlight(item.title, currentQuery) + '</div>' +
+            '<div class="src-summary">' + highlight(item.summary, currentQuery) + '</div>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join('');
+
+    container.innerHTML = '<div class="search-results-list">' + cards + '</div>';
+
+    status.hidden = false;
+    status.innerHTML = 'Showing <strong>' + (start + 1) + '\u2013' + end + '</strong> of <strong>' + data.length + '</strong> result' + (data.length !== 1 ? 's' : '') + ' for <strong>&ldquo;' + esc(currentQuery) + '&rdquo;</strong>';
+
+    renderPagination(page, data);
+  }
+
+  /* ── Render pagination ───────────────────────────────────────── */
+  function renderPagination(page, data) {
+    var totalPages = Math.max(1, Math.ceil(data.length / PER_PAGE));
+
+    if (totalPages <= 1) {
+      pagination.style.display = 'none';
+      pagInfo.style.display    = 'none';
+      return;
+    }
+
+    pagination.style.display = '';
+    pagInfo.style.display    = '';
+
+    var html   = '';
+    var mobile = isMobile();
+
+    if (mobile) {
+      /* Icon-only arrow left */
+      html += '<button class="wn-page-btn wn-page-btn--icon"' + (page === 1 ? ' disabled' : '') +
+        ' onclick="srch_goToPage(' + (page - 1) + ')">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>' +
+        '</button>';
+
+      html += '<div class="wn-page-nums">';
+      buildPageRangeMobile(page, totalPages).forEach(function(n) {
+        html += '<button class="wn-page-num' + (n === page ? ' active' : '') +
+          '" onclick="srch_goToPage(' + n + ')">' + n + '</button>';
+      });
+      html += '</div>';
+
+      /* Icon-only arrow right */
+      html += '<button class="wn-page-btn wn-page-btn--icon"' + (page === totalPages ? ' disabled' : '') +
+        ' onclick="srch_goToPage(' + (page + 1) + ')">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>' +
+        '</button>';
+    } else {
+      html += '<button class="wn-page-btn"' + (page === 1 ? ' disabled' : '') +
+        ' onclick="srch_goToPage(' + (page - 1) + ')">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>' +
+        'Prev</button>';
+
+      html += '<div class="wn-page-nums">';
+      buildPageRange(page, totalPages).forEach(function(n) {
+        if (n === '...') {
+          html += '<span class="wn-page-ellipsis">\u2026</span>';
+        } else {
+          html += '<button class="wn-page-num' + (n === page ? ' active' : '') +
+            '" onclick="srch_goToPage(' + n + ')">' + n + '</button>';
+        }
+      });
+      html += '</div>';
+
+      html += '<button class="wn-page-btn"' + (page === totalPages ? ' disabled' : '') +
+        ' onclick="srch_goToPage(' + (page + 1) + ')">' +
+        'Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>' +
+        '</button>';
+    }
+
+    pagination.innerHTML = html;
+    pagInfo.innerHTML = 'Page <span>' + page + '</span> of <span>' + totalPages + '</span>' +
+      '  \u00b7  <span>' + data.length + '</span> total results';
+  }
+
+  /* ── Global go-to-page ───────────────────────────────────────── */
+  window.srch_goToPage = function(page) {
+    currentPage = page;
+    renderPage(currentPage);
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  /* ── Fetch results ───────────────────────────────────────────── */
+  function runSearch(q) {
+    if (!q) {
+      status.hidden = true;
+      container.innerHTML = '';
+      pagination.style.display = 'none';
+      pagInfo.style.display    = 'none';
+      return;
+    }
+
+    currentQuery = q;
+    currentPage  = 1;
+    ALL_RESULTS  = [];
+
+    container.innerHTML = '<div class="search-spinner"><div class="spinner-ring"></div>Searching\u2026</div>';
+    status.hidden = true;
+    pagination.style.display = 'none';
+    pagInfo.style.display    = 'none';
+
+    fetch('/api/search?q=' + encodeURIComponent(q))
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.total === 0) {
+          status.hidden = false;
+          status.textContent = '';
+          container.innerHTML =
+            '<div class="search-empty">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">' +
+                '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>' +
+              '</svg>' +
+              '<h2>No results for &ldquo;' + esc(q) + '&rdquo;</h2>' +
+              '<p>Try different keywords or browse our categories.</p>' +
+            '</div>';
+          return;
+        }
+        ALL_RESULTS = data.results;
+        renderPage(currentPage);
+      })
+      .catch(function() {
+        container.innerHTML = '<div class="search-empty"><p>Something went wrong. Please try again.</p></div>';
+      });
+  }
+
+  /* ── Form submit ─────────────────────────────────────────────── */
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var q = input.value.trim();
+    setQueryParam(q);
+    runSearch(q);
+  });
+
+  /* ── Re-render pagination on resize (mobile vs desktop) ─────── */
+  var resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      if (ALL_RESULTS.length > 0) {
+        renderPagination(currentPage, ALL_RESULTS);
+      }
+    }, 200);
+  });
+
+  /* ── Auto-run on page load if ?q= present ───────────────────── */
+  var initialQ = getQueryParam();
+  if (initialQ) {
+    input.value = initialQ;
+    runSearch(initialQ);
+  }
+
+})();
+</script>
+{% endblock %}

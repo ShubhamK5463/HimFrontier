@@ -1,0 +1,25 @@
+<div class="photo-strip">
+  <div class="photo-strip-track" id="photoStripTrack">
+    <!-- Items injected by loadPhotoStrip() -->
+  </div>
+</div>
+
+<!-- ════════════════ PHOTO STRIP MODAL ════════════════ -->
+<div class="strip-modal-overlay" id="stripModalOverlay" onclick="closeStripModal()">
+  <div class="strip-modal" onclick="event.stopPropagation()">
+    <button class="strip-modal-close" onclick="closeStripModal()">&#10005;</button>
+    <div class="strip-modal-img-wrap">
+      <img id="stripModalImg" src="" alt="">
+    </div>
+    <div class="strip-modal-body">
+      <div class="strip-modal-meta">
+        <span class="strip-modal-category" id="stripModalCategory"></span>
+        <span class="strip-modal-date" id="stripModalDate"></span>
+      </div>
+      <h2 class="strip-modal-title" id="stripModalTitle"></h2>
+      <p class="strip-modal-desc" id="stripModalDesc"></p>
+
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,53 @@
+<section class="video-section" id="video-section">
+  <div class="video-section-inner">
+
+    <div class="section-heading-wrap">
+      <span class="section-heading-bar"></span>
+      <h2 class="section-heading">Watch &amp; Learn</h2>
+      <span class="video-section-subtitle">Defence &amp; Security Video Reports</span>
+    </div>
+
+    <!-- Main layout: featured + sidebar — populated by initVideoSection() -->
+    <div class="video-layout">
+
+      <!-- Featured video embed -->
+      <div class="video-featured">
+        <div class="video-embed-wrap" id="video-embed-wrap">
+          <iframe
+            id="main-video-frame"
+            src="about:blank"
+            title=""
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-featured-meta">
+          <div class="video-featured-badge" id="featured-badge">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span id="featured-badge-text">Loading…</span>
+          </div>
+          <div class="video-featured-title" id="featured-title">Loading videos…</div>
+          <div class="video-featured-desc"  id="featured-desc"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar playlist — filled by JS -->
+      <div class="video-sidebar">
+        <div class="video-sidebar-header">Up Next</div>
+        <div id="video-playlist-container">
+          <!-- skeleton shimmer while loading -->
+          <div class="video-playlist-skeleton"></div>
+          <div class="video-playlist-skeleton"></div>
+          <div class="video-playlist-skeleton"></div>
+          <div class="video-playlist-skeleton"></div>
+        </div>
+      </div><!-- /video-sidebar -->
+
+    </div><!-- /video-layout -->
+
+    <!-- Bottom row: top-3 most-viewed video cards — filled by JS -->
+    <div class="video-more-section-label" id="video-more-label" style="display:none;">Most Viewed</div>
+    <div class="video-more-row" id="video-more-row"></div><!-- /video-more-row -->
+
+  </div>
+</section>

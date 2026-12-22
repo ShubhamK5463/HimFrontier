@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Article — HimFrontier{% endblock %}
+
+{% block extra_head %}
+  {# Lora serif font — used only in article body text #}
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/article.css') }}">
+{% endblock %}
+
+{% block content %}
+  {% include "partials/article_body.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{{ url_for('static', filename='js/article.js') }}"></script>
+{% endblock %}

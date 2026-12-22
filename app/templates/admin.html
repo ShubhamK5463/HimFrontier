@@ -1,0 +1,3969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HimFrontier — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    /* ── CSS Variables (same as main site) ─────────────────────── */
+    :root {
+      --bg:         #F5F5F5;
+      --primary:    #121212;
+      --accent:     #C0392B;
+      --accent-2:   #E67E22;
+      --text:       #1a1a1a;
+      --text-muted: #666;
+      --border:     #e0e0e0;
+      --white:      #ffffff;
+      --shadow-sm:  0 2px 8px rgba(0,0,0,.08);
+      --shadow-md:  0 4px 20px rgba(0,0,0,.12);
+      --font-display: 'Roboto', sans-serif;
+      --font-body:    'Roboto', sans-serif;
+      --radius:     6px;
+      --transition: 0.2s ease;
+
+      /* Admin-specific extras */
+      --sidebar-w:  240px;
+      --admin-bg:   #f0f0f0;
+      --success:    #27ae60;
+      --warning:    #f39c12;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--admin-bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ══════════════════ LOGIN SCREEN ══════════════════════════════ */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-screen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 39px,
+          rgba(255,255,255,.03) 39px,
+          rgba(255,255,255,.03) 40px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 39px,
+          rgba(255,255,255,.03) 39px,
+          rgba(255,255,255,.03) 40px
+        );
+      pointer-events: none;
+    }
+    .login-box {
+      background: var(--white);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      padding: 40px 36px 36px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.35);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .login-logo {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .login-logo .brand-name {
+      font-family: "Spline Sans", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: .5px;
+    }
+    .login-logo .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .login-divider {
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+      margin: 20px 0 24px;
+    }
+    .login-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(18,18,18,.08);
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      cursor: pointer;
+      transition: background var(--transition);
+      margin-top: 6px;
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .login-error {
+      font-size: 13px;
+      color: var(--accent);
+      margin-top: 12px;
+      display: none;
+      text-align: center;
+    }
+
+    /* ══════════════════ ADMIN SHELL ═══════════════════════════════ */
+    .admin-shell {
+      display: none;
+      min-height: 100vh;
+    }
+    .admin-shell.visible { display: flex; height: 100vh; overflow: hidden; }
+    body.admin-open { overflow: hidden; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 100;
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+    }
+    .sidebar-header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .sidebar-brand {
+      font-family: "Spline Sans", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .4px;
+    }
+    .sidebar-brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 1px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 12px 0;
+      overflow-y: auto;
+    }
+    .nav-section-label {
+      padding: 12px 20px 5px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: rgba(255,255,255,.3);
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,.65);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+      border-left: 3px solid transparent;
+      user-select: none;
+    }
+    .nav-item:hover {
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+    }
+    .nav-item.active {
+      background: rgba(192,57,43,.15);
+      color: var(--white);
+      border-left-color: var(--accent);
+    }
+    .nav-item svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+      opacity: .8;
+    }
+
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,.45);
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .logout-btn:hover { color: var(--accent); }
+    .logout-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* ── Main area ── */
+    .admin-main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      background: rgba(192,57,43,.1);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .admin-avatar {
+      width: 32px; height: 32px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* ── Page content wrapper ── */
+    .page-content {
+      padding: 28px;
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* ══════════════════ VIEWS ═════════════════════════════════════ */
+    .view { display: none; }
+    .view.active { display: block; width: 100%; }
+
+    /* ── Dashboard ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+    .stat-card:hover { box-shadow: var(--shadow-md); }
+    .stat-card.red   { border-top-color: var(--accent); }
+    .stat-card.orange{ border-top-color: var(--accent-2); }
+    .stat-card.green { border-top-color: var(--success); }
+    .stat-card.dark  { border-top-color: var(--primary); }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+    }
+    .dash-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .dash-card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dash-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--primary);
+    }
+    .dash-card-action {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dash-card-action:hover { text-decoration: underline; }
+
+    /* Recent articles table */
+    .articles-table { width: 100%; border-collapse: collapse; }
+    .articles-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .articles-table td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .articles-table tr:last-child td { border-bottom: none; }
+    .articles-table tr:hover td { background: var(--bg); }
+    .art-thumb {
+      width: 52px; height: 36px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .art-title-cell {
+      max-width: 280px;
+    }
+    .art-title-text {
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+    .art-date { color: var(--text-muted); font-size: 12px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .badge-army    { background: rgba(46,139,87,.12);  color: #1e7a48; }
+    .badge-navy    { background: rgba(26,111,168,.12); color: #155a8a; }
+    .badge-airforce{ background: rgba(230,126,34,.12); color: #b5621a; }
+    .badge-cyber   { background: rgba(192,57,43,.12);  color: var(--accent); }
+    .badge-world   { background: rgba(18,18,18,.08);   color: var(--primary); }
+
+    .tbl-actions { display: flex; gap: 8px; }
+    .tbl-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-body);
+      color: var(--text-muted);
+    }
+    .tbl-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tbl-btn.danger:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Category breakdown */
+    .cat-breakdown { padding: 16px 20px; }
+    .cat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cat-row:last-child { margin-bottom: 0; }
+    .cat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      width: 70px;
+      flex-shrink: 0;
+    }
+    .cat-bar-wrap {
+      flex: 1;
+      height: 7px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .cat-bar {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .cat-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 26px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .pg-btn:disabled {
+      opacity: .4;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Refresh spin animation */
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .spinning svg { animation: spin 0.7s linear infinite; }
+
+    /* Stat card skeleton shimmer while loading */
+    @keyframes shimmer {
+      0%   { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .stat-value.loading, .stat-sub.loading {
+      color: transparent !important;
+      background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+      background-size: 400px 100%;
+      animation: shimmer 1.2s ease infinite;
+      border-radius: 4px;
+      min-width: 40px;
+      display: inline-block;
+    }
+
+
+    .publish-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: start;
+    }
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .form-card-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-card-bar {
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .form-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--primary);
+    }
+    .form-card-body { padding: 24px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+    .form-group textarea.tall { min-height: 160px; }
+
+    /* Image method toggle */
+    .img-method-tabs {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .img-method-tab {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--text-muted);
+      border: none;
+      font-family: var(--font-body);
+      transition: all var(--transition);
+    }
+    .img-method-tab.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .img-panel { display: none; }
+    .img-panel.active { display: block; }
+
+    /* Upload drop zone */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--primary);
+      background: rgba(18,18,18,.03);
+    }
+    .drop-zone-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .drop-zone-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .drop-zone-text strong { color: var(--primary); }
+    .drop-zone input[type="file"] {
+      display: none;
+    }
+    .img-preview {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin-top: 10px;
+      display: none;
+    }
+    .img-preview.visible { display: block; }
+
+    /* Character counter */
+    .field-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .char-count {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .char-count.warn { color: var(--warning); }
+    .char-count.over { color: var(--accent); }
+
+    /* Featured toggle */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .toggle-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .toggle-switch {
+      width: 40px; height: 22px;
+      background: var(--border);
+      border-radius: 11px;
+      position: relative;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      background: var(--white);
+      border-radius: 50%;
+      top: 3px; left: 3px;
+      transition: transform 0.25s;
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    }
+    .toggle-switch.on { background: var(--success); }
+    .toggle-switch.on::after { transform: translateX(18px); }
+
+    /* Side meta card */
+    .meta-card { margin-bottom: 16px; }
+    .publish-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .publish-btn:hover { background: #a93226; transform: translateY(-1px); }
+    .publish-btn:active { transform: translateY(0); }
+    .save-draft-btn {
+      width: 100%;
+      background: none;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-top: 8px;
+    }
+    .save-draft-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ── Toast notification ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error   { border-left: 4px solid var(--accent); }
+    .toast-icon { font-size: 16px; }
+
+    /* ── Published Articles view ── */
+    .articles-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .filter-select {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .search-bar-admin {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      gap: 8px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 320px;
+    }
+    .search-bar-admin svg { width: 14px; height: 14px; stroke: var(--text-muted); fill: none; flex-shrink: 0; }
+    .search-bar-admin input {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--text);
+      background: transparent;
+      flex: 1;
+    }
+    .articles-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Full articles table card */
+    .table-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .pg-btn {
+      width: 32px; height: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all var(--transition);
+    }
+    .pg-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pg-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+
+    /* ── Page header ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .page-header-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .page-header-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .btn-add {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: background var(--transition);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .btn-add:hover { background: var(--accent); }
+    .btn-add svg { width: 14px; height: 14px; fill: var(--white); }
+
+    /* ── Confirm delete modal ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 32px 28px 24px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      animation: fadeUp 0.25s ease both;
+    }
+    .modal-icon { font-size: 36px; margin-bottom: 12px; }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .modal-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+    .modal-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .modal-cancel:hover { border-color: var(--primary); }
+    .modal-confirm {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .modal-confirm:hover { background: #a93226; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .publish-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .admin-main { margin-left: 0; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr; }
+      .page-content { padding: 16px; }
+    }
+
+    /* Hamburger for mobile */
+    .mob-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .mob-menu-btn svg { width: 22px; height: 22px; stroke: var(--primary); fill: none; }
+    @media (max-width: 768px) { .mob-menu-btn { display: flex; } }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     LOGIN SCREEN
+════════════════════════════════════════════════════ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="brand-name">HimFrontier</div>
+      <div class="brand-sub">Admin Portal</div>
+    </div>
+    <div class="login-divider"></div>
+    <div class="login-title">Sign in to continue</div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+    <div class="login-error" id="loginError">Invalid username or password.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     ADMIN SHELL
+════════════════════════════════════════════════════ -->
+<div class="admin-shell" id="adminShell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">HimFrontier</div>
+      <div class="sidebar-brand-sub">Admin Panel</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" onclick="switchView('dashboard', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg>
+        Dashboard
+      </div>
+
+      <div class="nav-section-label">Content</div>
+      <div class="nav-item" onclick="switchView('publish', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        Publish Article
+      </div>
+      <div class="nav-item" onclick="switchView('articles', this)">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h6"/><style>path{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;}</style></svg>
+        Published Articles
+      </div>
+      <div class="nav-item" onclick="switchView('drafts', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Drafts
+        <span id="draftsBadge" style="margin-left:auto;background:rgba(243,156,18,.18);color:#a07010;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;display:none;">0</span>
+      </div>
+
+      <div class="nav-section-label">Data</div>
+      <div class="nav-item" onclick="switchView('expertvoices', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Expert Voices
+      </div>
+      <div class="nav-item" onclick="switchView('globe', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 0c-2.5 2.5-4 5.5-4 10s1.5 7.5 4 10m0-20c2.5 2.5 4 5.5 4 10s-1.5 7.5-4 10M2 12h20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        Globe Facts
+      </div>
+      <div class="nav-item" onclick="switchView('photostrip', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="4" height="10" rx="1"/><rect x="8" y="5" width="4" height="14" rx="1"/><rect x="14" y="7" width="4" height="10" rx="1"/><rect x="20" y="9" width="2" height="6" rx="1"/></svg>
+        Photo Strip
+      </div>
+
+      <div class="nav-section-label">Sections</div>
+      <div class="nav-item" onclick="switchView('publish', this); preselectCat('army')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        Indian Army
+      </div>
+      <div class="nav-item" onclick="switchView('publish', this); preselectCat('navy')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        Indian Navy
+      </div>
+      <div class="nav-item" onclick="switchView('publish', this); preselectCat('airforce')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        Indian Airforce
+      </div>
+      <div class="nav-item" onclick="switchView('publish', this); preselectCat('drdo')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        DRDO &amp; R&amp;D
+      </div>
+      <div class="nav-item" onclick="switchView('publish', this); preselectCat('cyber')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        Cyber News
+      </div>
+      <div class="nav-item" onclick="switchView('publish', this); preselectCat('world')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        World News
+      </div>
+      <div class="nav-section-label">Engagement</div>
+      <div class="nav-item" id="nav-contact" onclick="switchView('contact', this)">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Contact Submissions
+        <span id="contactUnreadBadge" style="margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:1px 7px;display:none;">0</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="logout-btn" onclick="doLogout()">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Sign Out
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+        <button class="mob-menu-btn" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <span class="topbar-title" id="topbarTitle">Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-badge">Admin</span>
+        <div class="admin-avatar" id="topbarAvatar" onclick="openProfileModal()" title="Change profile image" style="cursor:pointer;overflow:hidden;position:relative;">
+          <span id="topbarAvatarInitial">A</span>
+          <img id="topbarAvatarImg" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <!-- ─── DASHBOARD VIEW ─────────────────────────── -->
+      <div class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Dashboard</div>
+            <div class="page-header-sub" id="dashGreeting">Welcome back, Admin</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn-add" onclick="switchView('publish', null)">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+              New Article
+            </button>
+            <button class="btn-add" id="dashRefreshBtn" onclick="loadDashboard()" style="background:var(--white);color:var(--primary);border:1px solid var(--border);gap:6px;" title="Refresh dashboard data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0;"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div><!-- /page-header -->
+
+        <!-- Stats row -->
+        <div class="stats-row">
+          <div class="stat-card red">
+            <div class="stat-label">Total Articles</div>
+            <div class="stat-value" id="statTotal">—</div>
+            <div class="stat-sub" id="statWeek">Loading…</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-label">Published Today</div>
+            <div class="stat-value" id="statToday">—</div>
+            <div class="stat-sub" id="statTodayLast">Loading…</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-label">Drafts</div>
+            <div class="stat-value" id="statDrafts">—</div>
+            <div class="stat-sub">Awaiting publish</div>
+          </div>
+          <div class="stat-card dark">
+            <div class="stat-label">Categories</div>
+            <div class="stat-value" id="statCats">—</div>
+            <div class="stat-sub" id="statCatList">Loading…</div>
+          </div>
+        </div>
+
+        <!-- Dashboard grid -->
+        <div class="dashboard-grid">
+          <!-- Recent articles -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <span class="dash-card-title">Recent Articles</span>
+              <span class="dash-card-action" onclick="switchView('articles', null)">View all →</span>
+            </div>
+            <table class="articles-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dashRecentArticles">
+                <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Category breakdown -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <span class="dash-card-title">By Category</span>
+            </div>
+            <div class="cat-breakdown" id="dashCatBreakdown">
+              <div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;">Loading…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── PUBLISH VIEW ──────────────────────────── -->
+      <div class="view" id="view-publish">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Publish Article</div>
+            <div class="page-header-sub">Fill in the details and publish to the live site</div>
+          </div>
+        </div>
+
+        <div class="publish-layout">
+          <!-- Left: main form -->
+          <div>
+            <!-- Article Content -->
+            <div class="form-card" style="margin-bottom:16px;">
+              <div class="form-card-header">
+                <div class="form-card-bar"></div>
+                <span class="form-card-title">Article Content</span>
+              </div>
+              <div class="form-card-body">
+                <div class="form-group">
+                  <label>Headline / Title <span style="color:var(--accent)">*</span></label>
+                  <input type="text" id="artTitle" placeholder="Enter a clear, compelling headline…" maxlength="160"
+                         oninput="updateCharCount(this, 'titleCount', 160)">
+                  <div class="field-footer">
+                    <span></span>
+                    <span class="char-count" id="titleCount">0 / 160</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Short Description / Summary <span style="color:var(--accent)">*</span></label>
+                  <textarea id="artDesc" placeholder="2–3 sentence summary shown on cards and strips…" maxlength="320"
+                            oninput="updateCharCount(this, 'descCount', 320)"></textarea>
+                  <div class="field-footer">
+                    <span></span>
+                    <span class="char-count" id="descCount">0 / 320</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Full Article Body</label>
+                  <textarea class="tall" id="artBody" placeholder="Write the full article text here. HTML is supported…"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image -->
+            <div class="form-card">
+              <div class="form-card-header">
+                <div class="form-card-bar" style="background:var(--accent-2);"></div>
+                <span class="form-card-title">Featured Image</span>
+              </div>
+              <div class="form-card-body">
+                <div class="img-method-tabs">
+                  <button class="img-method-tab active" onclick="switchImgMethod('url', this)">Paste URL</button>
+                  <button class="img-method-tab" onclick="switchImgMethod('upload', this)">Upload File</button>
+                </div>
+
+                <div class="img-panel active" id="img-url-panel">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <input type="url" id="artImgUrl" placeholder="https://images.unsplash.com/photo-…"
+                           oninput="previewFromUrl(this.value)">
+                  </div>
+                  <img class="img-preview" id="urlPreview" alt="Preview">
+                </div>
+
+                <div class="img-panel" id="img-upload-panel">
+                  <div class="drop-zone" id="dropZone"
+                       onclick="document.getElementById('fileInput').click()"
+                       ondragover="handleDragOver(event)"
+                       ondragleave="handleDragLeave(event)"
+                       ondrop="handleDrop(event)">
+                    <div class="drop-zone-icon">🖼️</div>
+                    <div class="drop-zone-text"><strong>Click to browse</strong> or drag & drop image here</div>
+                    <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)">
+                  </div>
+                  <img class="img-preview" id="uploadPreview" alt="Preview">
+                  <div id="uploadStatus" style="font-size:12px;margin-top:6px;min-height:16px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: meta sidebar -->
+          <div>
+            <!-- Publish actions -->
+            <div class="form-card meta-card">
+              <div class="form-card-header">
+                <div class="form-card-bar" style="background:var(--success);"></div>
+                <span class="form-card-title">Publish</span>
+              </div>
+              <div class="form-card-body">
+                <div class="toggle-row" onclick="toggleFeatured(this)">
+                  <div>
+                    <div class="toggle-label">Mark as Featured</div>
+                    <div class="toggle-sub">Appears in hero cards</div>
+                  </div>
+                  <div class="toggle-switch" id="featuredToggle"></div>
+                </div>
+                <div class="toggle-row" onclick="toggleHero(this)">
+                  <div>
+                    <div class="toggle-label">Top News Hero</div>
+                    <div class="toggle-sub">Show in top news section</div>
+                  </div>
+                  <div class="toggle-switch" id="heroToggle"></div>
+                </div>
+                <div class="toggle-row" onclick="toggleIndianDefFeatured(this)">
+                  <div>
+                    <div class="toggle-label">IndianDef Featured</div>
+                    <div class="toggle-sub">Pin to IndianDef featured section (matches article category)</div>
+                  </div>
+                  <div class="toggle-switch" id="indianDefFeaturedToggle"></div>
+                </div>
+                <div class="toggle-row" onclick="toggleTrendingNow(this)">
+                  <div>
+                    <div class="toggle-label">Trending Now 🔥</div>
+                    <div class="toggle-sub">Show in Trending Now sidebar (page-scoped)</div>
+                  </div>
+                  <div class="toggle-switch" id="trendingNowToggle"></div>
+                </div>
+
+                <button class="publish-btn" onclick="handlePublish()">
+                  <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4z"/></svg>
+                  Publish Now
+                </button>
+                <button class="save-draft-btn" onclick="handleDraft()">Save as Draft</button>
+              </div>
+            </div>
+
+            <!-- Category & meta -->
+            <div class="form-card meta-card">
+              <div class="form-card-header">
+                <div class="form-card-bar"></div>
+                <span class="form-card-title">Article Details</span>
+              </div>
+              <div class="form-card-body">
+                <div class="form-group">
+                  <label>Category <span style="color:var(--accent)">*</span></label>
+                  <select id="artCategory" onchange="applyCategoryDefaults(this.value)">
+                    <option value="">— Select Category —</option>
+                    <option value="army">Indian Army</option>
+                    <option value="navy">Indian Navy</option>
+                    <option value="airforce">Indian Air Force</option>
+                    <option value="drdo">DRDO & R&D</option>
+                    <option value="cyber">Cyber Security</option>
+                    <option value="world">World News</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Subcategory / Tag</label>
+                  <input type="text" id="artTag" placeholder="e.g. BrahMos, AMCA, Ladakh…">
+                </div>
+
+                <div class="form-group">
+                  <label>Author / Byline <span style="color:var(--accent)">*</span></label>
+                  <input type="text" id="artAuthor" placeholder="e.g. Wg. Cdr. D. Nath (Retd.)">
+                </div>
+
+                <div class="form-group">
+                  <label>Publish Date</label>
+                  <input type="date" id="artDate">
+                </div>
+
+                <div class="form-group">
+                  <label>Read Time</label>
+                  <input type="text" id="artReadTime" placeholder="e.g. 5 min read">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── ALL ARTICLES VIEW ─────────────────────── -->
+      <div class="view" id="view-articles">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Published Articles</div>
+            <div class="page-header-sub">All published articles across every category</div>
+          </div>
+          <button class="btn-add" onclick="switchView('publish', null)">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+            New Article
+          </button>
+        </div>
+
+        <div class="articles-toolbar">
+          <select class="filter-select" id="artFilterCat" onchange="filterArticles(this.value)">
+            <option value="">All Categories</option>
+            <option value="army">Indian Army</option>
+            <option value="navy">Indian Navy</option>
+            <option value="airforce">Air Force</option>
+            <option value="drdo">DRDO</option>
+            <option value="cyber">Cyber</option>
+            <option value="world">World</option>
+          </select>
+
+          <select class="filter-select" id="artFilterFlag" onchange="filterArticlesByFlag(this.value)">
+            <option value="">All Categories</option>
+            <option value="hero">⭐ Top News Hero</option>
+            <option value="featured">📌 Featured (Grid)</option>
+            <option value="indiandef_featured">🇮🇳 IndianDef Featured</option>
+          </select>
+          <div class="search-bar-admin">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="artSearchInput" placeholder="Search articles…" oninput="liveSearch(this.value)">
+          </div>
+          <span class="articles-count" id="articlesCount">Loading…</span>
+        </div>
+
+        <div class="table-card">
+          <table class="articles-table" id="fullArticlesTable">
+            <thead>
+              <tr>
+                <th style="width:44px;">#</th>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="articlesTableBody">
+              <!-- rows injected by JS -->
+            </tbody>
+          </table>
+          <div class="pagination" id="articlesPagination"></div>
+        </div>
+      </div>
+
+      <!-- ─── DRAFTS VIEW ───────────────────────────────── -->
+      <div class="view" id="view-drafts">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Drafts</div>
+            <div class="page-header-sub">Review and publish saved drafts</div>
+          </div>
+          <button class="btn-add" onclick="switchView('publish', null)">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+            New Article
+          </button>
+        </div>
+
+        <div class="articles-toolbar">
+          <select class="filter-select" id="draftFilterCat" onchange="loadDrafts(this.value)">
+            <option value="">All Categories</option>
+            <option value="army">Indian Army</option>
+            <option value="navy">Indian Navy</option>
+            <option value="airforce">Air Force</option>
+            <option value="drdo">DRDO</option>
+            <option value="cyber">Cyber</option>
+            <option value="world">World</option>
+          </select>
+          <div class="search-bar-admin">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="draftSearchInput" placeholder="Search drafts…" oninput="searchDrafts(this.value)">
+          </div>
+          <span class="articles-count" id="draftsCount">Loading…</span>
+        </div>
+
+        <div class="table-card">
+          <table class="articles-table" id="draftsTable">
+            <thead>
+              <tr>
+                <th style="width:44px;">#</th>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>Date Saved</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="draftsTableBody">
+              <!-- rows injected by JS -->
+            </tbody>
+          </table>
+          <div class="pagination" id="draftsPagination"></div>
+        </div>
+      </div>
+
+      <!-- ─── GLOBE FACTS VIEW ──────────────────────────── -->
+      <div class="view" id="view-globe">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Globe Facts</div>
+            <div class="page-header-sub">Manage defence &amp; cyber intelligence facts shown in the Globe Section</div>
+          </div>
+          <button class="btn-add" onclick="openGlobeModal()">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+            Add Fact
+          </button>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="articles-toolbar">
+          <select class="filter-select" id="globeFilterRegion" onchange="loadGlobeFacts()">
+            <option value="">All Regions</option>
+            <option value="india">India</option>
+            <option value="world">World</option>
+          </select>
+          <select class="filter-select" id="globeFilterTag" onchange="loadGlobeFacts()">
+            <option value="">All Tags</option>
+            <option value="defence">Defence</option>
+            <option value="cyber">Cyber</option>
+          </select>
+          <span class="articles-count" id="globeCount">Loading…</span>
+        </div>
+
+        <!-- API status banner -->
+        <div id="globeApiBanner" style="display:none;background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#856404;">
+          ⚠️ Cannot reach Flask server at <strong>http://127.0.0.1:5000</strong>. Make sure it is running.
+        </div>
+
+        <div class="table-card">
+          <table class="articles-table" id="globeFactsTable">
+            <thead>
+              <tr>
+                <th style="width:80px;">ID</th>
+                <th style="width:90px;">Region</th>
+                <th style="width:90px;">Tag</th>
+                <th>Fact</th>
+                <th style="width:120px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="globeFactsBody">
+              <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div><!-- /view-globe -->
+
+      <!-- ─── PHOTO STRIP VIEW ─────────────────────── -->
+      <div class="view" id="view-photostrip">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Photo Strip</div>
+            <div class="page-header-sub">Manage scrolling news cards shown in the Photo Strip on the frontend</div>
+          </div>
+          <button class="btn-add" onclick="openStripItemModal()">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+            Add Item
+          </button>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="articles-toolbar">
+          <select class="filter-select" id="stripFilterCat" onchange="loadPhotoStripAdmin()">
+            <option value="">All Categories</option>
+            <option value="Indian Defence">Indian Defence</option>
+            <option value="Indian Army">Indian Army</option>
+            <option value="Indian Navy">Indian Navy</option>
+            <option value="Indian Air Force">Indian Air Force</option>
+            <option value="DRDO &amp; R&amp;D">DRDO &amp; R&amp;D</option>
+            <option value="Cyber Security">Cyber Security</option>
+            <option value="World Affairs">World Affairs</option>
+          </select>
+          <span class="articles-count" id="stripCount">Loading…</span>
+        </div>
+
+        <!-- API status banner -->
+        <div id="stripApiBanner" style="display:none;background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#856404;">
+          ⚠️ Cannot reach Flask server at <strong>http://127.0.0.1:5000</strong>. Make sure it is running.
+        </div>
+
+        <div class="table-card">
+          <table class="articles-table" id="stripTable">
+            <thead>
+              <tr>
+                <th style="width:60px;">ID</th>
+                <th style="width:80px;">Image</th>
+                <th>Title</th>
+                <th style="width:130px;">Category</th>
+                <th style="width:110px;">Date</th>
+                <th style="width:60px;">Order</th>
+                <th style="width:120px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="stripTableBody">
+              <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted);">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div><!-- /view-photostrip -->
+
+      <!-- ─── EXPERT VOICES VIEW ────────────────────────── -->
+      <div class="view" id="view-expertvoices">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Expert Voices</div>
+            <div class="page-header-sub">Manage analyst quotes shown on the IndianDef page</div>
+          </div>
+          <button class="btn-add" onclick="openVoiceModal(null)">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+            Add Voice
+          </button>
+        </div>
+        <div id="voicesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;"></div>
+      </div>
+
+      <!-- ─── CONTACT SUBMISSIONS VIEW ─────────────────── -->
+      <div class="view" id="view-contact">
+        <div class="page-header">
+          <div>
+            <div class="page-header-title">Contact Submissions</div>
+            <div class="page-header-sub">Messages received via the Contact Us form</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="contactStatusFilter" onchange="loadContactSubmissions()" style="padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--surface);color:var(--text);">
+              <option value="">All Messages</option>
+              <option value="unread">Unread</option>
+              <option value="read">Read</option>
+            </select>
+            <div style="position:relative;">
+              <input id="contactSearch" type="text" placeholder="Search…" oninput="loadContactSubmissions()" style="padding:7px 12px 7px 34px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--surface);color:var(--text);width:180px;">
+              <svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--text-muted);fill:none;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="contactList" style="display:flex;flex-direction:column;gap:14px;"></div>
+        <div id="contactEmpty" style="display:none;text-align:center;color:var(--text-muted);padding:60px 0;font-size:15px;">No submissions found.</div>
+        <div id="contactLoading" style="text-align:center;color:var(--text-muted);padding:60px 0;font-size:15px;">Loading…</div>
+      </div>
+
+      <!-- ─── DEFENCE AT A GLANCE VIEW ──────────────────── -->
+    </div><!-- /page-content -->
+  </div><!-- /admin-main -->
+
+  <!-- ════════════ GLOBE FACT MODAL ════════════ -->
+  <div class="modal-overlay" id="globeModal" style="display:none;">
+    <div class="modal-box" style="max-width:500px;width:94%;">
+      <div class="modal-title" id="globeModalTitle">Add Globe Fact</div>
+      <input type="hidden" id="globeEditId" value="">
+
+      <div class="form-group" style="margin-top:20px;">
+        <label>Region</label>
+        <select id="globeRegion">
+          <option value="">— Select Region —</option>
+          <option value="india">India</option>
+          <option value="world">World</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tag</label>
+        <select id="globeTag">
+          <option value="">— Select Tag —</option>
+          <option value="defence">Defence</option>
+          <option value="cyber">Cyber</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Fact Text</label>
+        <textarea id="globeFactText" rows="4" placeholder="Enter the fact…" style="resize:vertical;"></textarea>
+      </div>
+
+      <div class="modal-actions" style="margin-top:8px;">
+        <button class="modal-cancel" onclick="closeGlobeModal()">Cancel</button>
+        <button class="modal-confirm" onclick="saveGlobeFact()">Save Fact</button>
+      </div>
+    </div>
+  </div>
+  <!-- ════════════ PHOTO STRIP ITEM MODAL ════════════ -->
+  <div class="modal-overlay" id="stripItemModal" style="display:none;">
+    <div class="modal-box" style="max-width:900px;width:96%;padding:28px 32px 24px;">
+      <div class="modal-title" id="stripItemModalTitle">Add Strip Item</div>
+      <input type="hidden" id="stripEditId" value="">
+
+      <!-- Two-column layout -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px;align-items:start;">
+
+        <!-- LEFT: text fields -->
+        <div>
+          <div class="form-group">
+            <label>Title <span style="color:var(--accent)">*</span></label>
+            <input type="text" id="stripTitle" placeholder="e.g. Air Power Rising" maxlength="160">
+          </div>
+          <div class="form-group">
+            <label>Category <span style="color:var(--accent)">*</span></label>
+            <select id="stripCategory">
+              <option value="">— Select Category —</option>
+              <option value="Indian Defence">Indian Defence</option>
+              <option value="Indian Army">Indian Army</option>
+              <option value="Indian Navy">Indian Navy</option>
+              <option value="Indian Air Force">Indian Air Force</option>
+              <option value="DRDO &amp; R&amp;D">DRDO &amp; R&amp;D</option>
+              <option value="Cyber Security">Cyber Security</option>
+              <option value="World Affairs">World Affairs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date <span style="color:var(--accent)">*</span></label>
+            <input type="text" id="stripPubDate" placeholder="e.g. March 28, 2026">
+          </div>
+          <div class="form-group">
+            <label>Short Description <span style="color:var(--accent)">*</span></label>
+            <textarea id="stripDescription" rows="5" placeholder="2–3 sentence summary shown in the modal…" style="resize:vertical;"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Sort Order <span style="font-size:11px;color:var(--text-muted);">(higher = shown first)</span></label>
+            <input type="number" id="stripSortOrder" value="0" min="0" max="9999" style="width:120px;">
+          </div>
+        </div>
+
+        <!-- RIGHT: image -->
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Image <span style="color:var(--accent)">*</span></label>
+
+          <!-- Method toggle tabs -->
+          <div class="img-method-tabs">
+            <button class="img-method-tab active" id="stripTabUrl"    onclick="switchStripImgMethod('url')">Paste URL</button>
+            <button class="img-method-tab"         id="stripTabUpload" onclick="switchStripImgMethod('upload')">Upload File</button>
+          </div>
+
+          <!-- URL panel -->
+          <div class="img-panel active" id="strip-img-url-panel">
+            <input type="url" id="stripImageUrl" placeholder="https://images.unsplash.com/…" oninput="previewStripImg(this.value)">
+            <img id="stripImgPreview" class="img-preview" style="height:240px;" alt="Preview">
+          </div>
+
+          <!-- Upload panel -->
+          <div class="img-panel" id="strip-img-upload-panel">
+            <div class="drop-zone" id="stripDropZone"
+                 onclick="document.getElementById('stripFileInput').click()"
+                 ondragover="handleStripDragOver(event)"
+                 ondragleave="handleStripDragLeave(event)"
+                 ondrop="handleStripDrop(event)">
+              <div class="drop-zone-icon">🖼️</div>
+              <div class="drop-zone-text"><strong>Click to browse</strong> or drag &amp; drop image here</div>
+              <input type="file" id="stripFileInput" accept="image/*" onchange="handleStripFileSelect(event)">
+            </div>
+            <img class="img-preview" id="stripUploadPreview" style="height:240px;" alt="Preview">
+            <div id="stripUploadStatus" style="font-size:12px;margin-top:6px;min-height:16px;"></div>
+          </div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <div class="modal-actions" style="margin-top:20px;">
+        <button class="modal-cancel" onclick="closeStripItemModal()">Cancel</button>
+        <button class="modal-confirm" onclick="saveStripItem()">Save Item</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /admin-shell -->
+
+<!-- ════════════ EXPERT VOICES MODAL ════════════ -->
+<div class="modal-overlay" id="voiceModal" style="display:none;align-items:center;justify-content:center;">
+  <div class="modal-box" style="max-width:520px;width:100%;padding:32px 32px 28px;">
+    <div class="modal-title" id="voiceModalTitle">Add Expert Voice</div>
+    <div style="margin-top:20px;display:flex;flex-direction:column;gap:16px;">
+
+      <!-- Avatar image upload / URL -->
+      <div class="form-group" style="margin:0;">
+        <label style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);display:block;margin-bottom:6px;">Profile Image</label>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div id="voiceAvatarPreview" style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;flex-shrink:0;overflow:hidden;cursor:pointer;position:relative;" onclick="document.getElementById('voiceImgFileInput').click()">
+            <span id="voiceAvatarInitials">PN</span>
+            <img id="voiceAvatarImg" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;">
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s;" class="avatar-hover-overlay">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="white" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            </div>
+          </div>
+          <div style="flex:1;">
+            <input type="url" id="voiceImgUrl" placeholder="Paste image URL…" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:var(--font-body);" oninput="onVoiceImgUrlChange(this.value)">
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Or click avatar to upload a file</div>
+            <input type="file" id="voiceImgFileInput" accept="image/*" style="display:none;" onchange="onVoiceImgFileSelect(event)">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin:0;">
+        <label style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);display:block;margin-bottom:6px;">Name <span style="color:var(--accent)">*</span></label>
+        <input type="text" id="voiceName" placeholder="e.g. Lt. Gen. (Retd.) P. Nair" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:var(--font-body);" oninput="updateVoiceInitials()">
+      </div>
+
+      <div class="form-group" style="margin:0;">
+        <label style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);display:block;margin-bottom:6px;">Role / Designation <span style="color:var(--accent)">*</span></label>
+        <input type="text" id="voiceRole" placeholder="e.g. Former VCOAS, Strategic Forces" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:var(--font-body);">
+      </div>
+
+      <div class="form-group" style="margin:0;">
+        <label style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);display:block;margin-bottom:6px;">Quote <span style="color:var(--accent)">*</span></label>
+        <textarea id="voiceQuote" rows="3" placeholder="The analyst's quote here…" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:var(--font-body);resize:vertical;"></textarea>
+      </div>
+
+      <div class="form-group" style="margin:0;">
+        <label style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);display:block;margin-bottom:6px;">Tag (Topic)</label>
+        <input type="text" id="voiceTag" placeholder="e.g. Nuclear Strategy" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:var(--font-body);">
+      </div>
+
+      <div class="modal-actions" style="margin-top:4px;">
+        <button class="modal-cancel" onclick="closeVoiceModal()">Cancel</button>
+        <button class="modal-confirm" onclick="saveVoice()">Save Voice</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ DEFENCE AT A GLANCE — EDIT MODAL ════════════ -->
+<!-- ════════════ PROFILE IMAGE MODAL ════════════ -->
+<div class="modal-overlay" id="profileModal" style="display:none;align-items:center;justify-content:center;">
+  <div class="modal-box" style="max-width:400px;width:100%;padding:32px 28px 28px;text-align:center;">
+    <div class="modal-title">Admin Profile Image</div>
+    <div style="margin:20px auto;width:80px;height:80px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:white;overflow:hidden;cursor:pointer;position:relative;" onclick="document.getElementById('profileImgFile').click()">
+      <span id="profileAvatarInitial">A</span>
+      <img id="profileAvatarFullImg" src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;">
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s;" class="avatar-hover-overlay">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Click avatar to upload, or paste URL below</div>
+    <input type="url" id="profileImgUrl" placeholder="https://…" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:var(--font-body);margin-bottom:4px;" oninput="onProfileImgUrlChange(this.value)">
+    <input type="file" id="profileImgFile" accept="image/*" style="display:none;" onchange="onProfileImgFileSelect(event)">
+    <div class="modal-actions" style="margin-top:20px;">
+      <button class="modal-cancel" onclick="closeProfileModal()">Cancel</button>
+      <button class="modal-confirm" onclick="saveProfileImg()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ DELETE CONFIRM MODAL ════════════ -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal-box">
+    <div class="modal-icon">🗑️</div>
+    <div class="modal-title">Delete Article?</div>
+    <div class="modal-desc">This action cannot be undone. The article will be permanently removed from the site.</div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+      <button class="modal-confirm" onclick="confirmDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ TOAST ════════════ -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastMsg">Article published successfully.</span>
+</div>
+
+<script>
+  /* ── Sample data ── */
+  /* ── ARTICLES — live from Flask/DB ── */
+  var ARTICLES = [];           // populated by loadArticles()
+  var EDIT_ARTICLE_ID = null;  // set when editing an existing article
+  var DELETE_ARTICLE_ID = null;
+  var DELETE_ARTICLE_CAT = null;
+
+  /* ── Flask base URL — change this if you run Flask on a different port ── */
+  window.FLASK_BASE = 'http://127.0.0.1:5000';
+
+  var catBadge = {
+    army:     '<span class="badge badge-army">Army</span>',
+    navy:     '<span class="badge badge-navy">Navy</span>',
+    airforce: '<span class="badge badge-airforce">Air Force</span>',
+    drdo:     '<span class="badge" style="background:rgba(142,68,173,.12);color:#6c3483;">DRDO</span>',
+    cyber:    '<span class="badge badge-cyber">Cyber</span>',
+    world:    '<span class="badge badge-world">World</span>',
+  };
+  var statusBadge = {
+    published: '<span class="badge" style="background:rgba(39,174,96,.12);color:#1a7a40;">Published</span>',
+    draft:     '<span class="badge" style="background:rgba(243,156,18,.12);color:#a07010;">Draft</span>',
+  };
+
+  /* ── Load articles from DB with optional filters ── */
+  function loadArticles(cat, status, q, flag) {
+    var FLASK = window.FLASK_BASE || 'http://127.0.0.1:5000';
+    // Published Articles view — always published only
+    status = 'published';
+
+    // Show loading state in the table
+    document.getElementById('articlesTableBody').innerHTML =
+      '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;">Loading…</td></tr>';
+    document.getElementById('articlesCount').textContent = 'Loading…';
+
+    // ── Helper: fetch ALL pages from a single endpoint ───────────────────────
+    function fetchAllPagesSingle(baseUrl) {
+      return fetch(baseUrl + 'page=1', { headers: getAdminHeaders() })
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(first) {
+          var items     = first.items || first;
+          var total     = first.total     || items.length;
+          var page_size = first.page_size || 100;
+          var pages     = Math.ceil(total / page_size);
+          if (pages <= 1) return items;
+          var extraFetches = [];
+          for (var p = 2; p <= pages; p++) {
+            (function(pageNum) {
+              extraFetches.push(
+                fetch(baseUrl + 'page=' + pageNum, { headers: getAdminHeaders() })
+                  .then(function(r) { return r.ok ? r.json() : {items:[]}; })
+                  .then(function(d) { return d.items || []; })
+              );
+            })(p);
+          }
+          return Promise.all(extraFetches).then(function(rest) {
+            return rest.reduce(function(acc, pg) { return acc.concat(pg); }, items);
+          });
+        });
+    }
+
+    // ── Single category fetch ─────────────────────────────────────────────────
+    if (cat === 'world') {
+      var url = FLASK + '/api/admin/world-news?status=published&';
+      if (q)    url += 'q='    + encodeURIComponent(q)    + '&';
+      if (flag) url += 'flag=' + encodeURIComponent(flag) + '&';
+      fetchAllPagesSingle(url)
+        .then(function(items) {
+          var normalised = items.map(function(a) {
+            return Object.assign({}, a, { category: 'world', is_hero: a.is_trending });
+          });
+          ARTICLES = normalised;
+          renderArticlesTable(normalised);
+        })
+        .catch(function(err) { _articleLoadError(err); });
+      return;
+    }
+
+    if (cat === 'cyber') {
+      var url = FLASK + '/api/admin/cyber?status=published&';
+      if (q)    url += 'q='    + encodeURIComponent(q)    + '&';
+      if (flag) url += 'flag=' + encodeURIComponent(flag) + '&';
+      fetchAllPagesSingle(url)
+        .then(function(items) {
+          var normalised = items.map(function(a) {
+            return Object.assign({}, a, { category: 'cyber' });
+          });
+          ARTICLES = normalised;
+          renderArticlesTable(normalised);
+        })
+        .catch(function(err) { _articleLoadError(err); });
+      return;
+    }
+
+    if (cat) {
+      // Specific defence category (army / navy / airforce / drdo)
+      var url = FLASK + '/api/admin/indian-defence?status=published&category=' + encodeURIComponent(cat) + '&';
+      if (q)    url += 'q='    + encodeURIComponent(q)    + '&';
+      if (flag) url += 'flag=' + encodeURIComponent(flag) + '&';
+      fetchAllPagesSingle(url)
+        .then(function(rows) { ARTICLES = rows; renderArticlesTable(rows); })
+        .catch(function(err) { _articleLoadError(err); });
+      return;
+    }
+
+    // ── ALL CATEGORIES — fetch ALL pages from all three APIs ─────────────────
+    var qStr   = q    ? 'q='    + encodeURIComponent(q)    + '&' : '';
+    var flagStr = flag ? 'flag=' + encodeURIComponent(flag) + '&' : '';
+
+    function fetchAllPages(baseUrl) {
+      // Fetch page 1 first, then fetch remaining pages in parallel
+      return fetch(baseUrl + 'page=1', { headers: getAdminHeaders() })
+        .then(function(r) { return r.ok ? r.json() : {items:[], total:0, page_size:100}; })
+        .then(function(first) {
+          var items     = first.items || first;
+          var total     = first.total     || items.length;
+          var page_size = first.page_size || 100;
+          var pages     = Math.ceil(total / page_size);
+          if (pages <= 1) return items;
+          // Fetch pages 2..N in parallel
+          var extraFetches = [];
+          for (var p = 2; p <= pages; p++) {
+            extraFetches.push(
+              fetch(baseUrl + 'page=' + p, { headers: getAdminHeaders() })
+                .then(function(r) { return r.ok ? r.json() : {items:[]}; })
+                .then(function(d) { return d.items || []; })
+            );
+          }
+          return Promise.all(extraFetches).then(function(pages) {
+            return pages.reduce(function(acc, pg) { return acc.concat(pg); }, items);
+          });
+        });
+    }
+
+    Promise.all([
+      fetchAllPages(FLASK + '/api/admin/indian-defence?status=published&' + qStr + flagStr),
+      fetchAllPages(FLASK + '/api/admin/cyber?status=published&'          + qStr),
+      fetchAllPages(FLASK + '/api/admin/world-news?status=published&'     + qStr)
+    ]).then(function(results) {
+      var defArts   = results[0];
+      var cyberArts = results[1].map(function(a) { return Object.assign({}, a, { category: 'cyber' }); });
+      var worldArts = results[2].map(function(a) { return Object.assign({}, a, { category: 'world', is_hero: a.is_trending }); });
+      var all = defArts.concat(cyberArts, worldArts)
+                       .sort(function(a, b) {
+                         return new Date(b.created_at || b.pub_date || 0) - new Date(a.created_at || a.pub_date || 0);
+                       });
+      ARTICLES = all;
+      renderArticlesTable(all);
+    }).catch(function(err) { _articleLoadError(err); });
+  }
+
+  function _articleLoadError(err) {
+    console.warn('loadArticles failed:', err);
+    document.getElementById('articlesCount').textContent = 'Error';
+    document.getElementById('articlesTableBody').innerHTML =
+      '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--accent);font-size:13px;">⚠ Could not load articles. Is Flask running?</td></tr>';
+    var pgEl = document.getElementById('articlesPagination');
+    if (pgEl) pgEl.innerHTML = '';
+  }
+
+  /* ── Auth token helpers ── */
+
+  // Returns headers for admin API calls.
+  // Auth is handled by the admin_session cookie (set at login); no token in header needed.
+  function getAdminHeaders(extra) {
+    return Object.assign({}, extra || {});
+  }
+
+  /* ── Login ── */
+  function _showAdminShell() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminShell').classList.add('visible');
+    document.body.classList.add('admin-open');
+    loadArticles();
+    loadDashboard();
+    updateDashboardGreeting();
+    startDashboardAutoRefresh();
+    setTodayDate();
+  }
+
+  function doLogin() {
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPass').value;
+    var errEl = document.getElementById('loginError');
+
+    // Send credentials to Flask; on success a session cookie is set.
+    fetch('/api/admin/login', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p })
+    })
+      .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+      .then(function(res) {
+        if (res.ok && res.data.ok) {
+          sessionStorage.setItem('hf_admin_auth', '1');
+          _showAdminShell();
+        } else {
+          errEl.textContent = res.data.error || 'Invalid username or password.';
+          errEl.style.display = 'block';
+          setTimeout(function() { errEl.style.display = 'none'; }, 3000);
+        }
+      })
+      .catch(function() {
+        errEl.textContent = 'Could not reach server. Is Flask running?';
+        errEl.style.display = 'block';
+        setTimeout(function() { errEl.style.display = 'none'; }, 4000);
+      });
+  }
+
+  function doLogout() {
+    fetch('/api/admin/logout', { method: 'POST', credentials: 'include' }).catch(function() {});
+    sessionStorage.removeItem('hf_admin_auth');
+    stopDashboardAutoRefresh();
+    document.getElementById('adminShell').classList.remove('visible');
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+  }
+
+  // Restore session on page refresh
+  document.addEventListener('DOMContentLoaded', function() {
+    if (sessionStorage.getItem('hf_admin_auth') === '1') {
+      _showAdminShell();
+    }
+  });
+
+  /* ── View switching ── */
+  function switchView(name, navEl) {
+    document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+    document.getElementById('view-' + name).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+    if (navEl) navEl.classList.add('active');
+    var titles = { dashboard:'Dashboard', publish:'Publish Article', articles:'Published Articles', drafts:'Drafts', globe:'Globe Facts', photostrip:'Photo Strip', expertvoices:'Expert Voices', contact:'Contact Submissions' };
+    document.getElementById('topbarTitle').textContent = titles[name] || 'Admin';
+    if (name === 'articles')      loadArticles();
+    if (name === 'drafts')        loadDrafts();
+    if (name === 'dashboard')     { loadDashboard(); updateDashboardGreeting(); }
+    if (name === 'globe')         loadGlobeFacts();
+    if (name === 'photostrip')    loadPhotoStripAdmin();
+    if (name === 'expertvoices')  loadExpertVoicesAdmin();
+    if (name === 'contact')       loadContactSubmissions();
+    // close mobile sidebar
+    document.getElementById('sidebar').classList.remove('open');
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  /* ── Preselect category ── */
+  function applyCategoryDefaults(cat) {
+    // No toggles are auto-applied when a category is selected.
+    // All toggles remain in their current state — user sets them manually.
+  }
+
+  function preselectCat(cat) {
+    setTimeout(function() {
+      document.getElementById('artCategory').value = cat;
+      applyCategoryDefaults(cat);
+    }, 50);
+  }
+
+  /* ── Char count ── */
+  function updateCharCount(el, countId, max) {
+    var len = el.value.length;
+    var span = document.getElementById(countId);
+    span.textContent = len + ' / ' + max;
+    span.className = 'char-count' + (len > max * 0.85 ? (len >= max ? ' over' : ' warn') : '');
+  }
+
+  /* ── Image methods ── */
+  function switchImgMethod(method, btn) {
+    document.querySelectorAll('.img-method-tab').forEach(function(t) { t.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.img-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.getElementById('img-' + method + '-panel').classList.add('active');
+  }
+
+  function previewFromUrl(url) {
+    var img = document.getElementById('urlPreview');
+    if (url && url.startsWith('http')) {
+      img.src = url;
+      img.classList.add('visible');
+      img.onerror = function() { img.classList.remove('visible'); };
+    } else {
+      img.classList.remove('visible');
+    }
+  }
+
+  function handleDragOver(e) { e.preventDefault(); document.getElementById('dropZone').classList.add('dragover'); }
+  function handleDragLeave() { document.getElementById('dropZone').classList.remove('dragover'); }
+  function handleDrop(e) {
+    e.preventDefault();
+    document.getElementById('dropZone').classList.remove('dragover');
+    var file = e.dataTransfer.files[0];
+    if (file) showUploadPreview(file);
+  }
+  function handleFileSelect(e) {
+    var file = e.target.files[0];
+    if (file) showUploadPreview(file);
+  }
+  var _uploadedImageUrl = '';   // holds the server URL after a successful upload
+  var _uploadInProgress = false; // true while Cloudinary request is in-flight
+
+  function _setPublishButtonsDisabled(disabled) {
+    var btns = document.querySelectorAll('.publish-btn, .save-draft-btn');
+    btns.forEach(function(b) {
+      b.disabled = disabled;
+      b.style.opacity = disabled ? '0.5' : '';
+      b.style.cursor  = disabled ? 'not-allowed' : '';
+    });
+  }
+
+  function showUploadPreview(file) {
+    // 1. Show a local preview immediately
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = document.getElementById('uploadPreview');
+      img.src = e.target.result;
+      img.classList.add('visible');
+    };
+    reader.readAsDataURL(file);
+
+    // 2. Upload the file to the server and store the returned URL
+    var formData = new FormData();
+    formData.append('image', file);
+    var statusEl = document.getElementById('uploadStatus');
+    if (statusEl) { statusEl.textContent = 'Uploading…'; statusEl.style.color = 'var(--text-muted)'; }
+    _uploadedImageUrl = '';   // clear previous
+    _uploadInProgress = true;
+    _setPublishButtonsDisabled(true); // block submit until upload finishes
+
+    fetch('/api/admin/upload-image', { method: 'POST', headers: getAdminHeaders(), body: formData })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        _uploadInProgress = false;
+        _setPublishButtonsDisabled(false);
+        if (data.url) {
+          _uploadedImageUrl = data.url;
+          if (statusEl) { statusEl.textContent = '✓ Image uploaded'; statusEl.style.color = '#22c55e'; }
+        } else {
+          if (statusEl) { statusEl.textContent = '✗ Upload failed: ' + (data.error || 'unknown error'); statusEl.style.color = '#ef4444'; }
+        }
+      })
+      .catch(function(err) {
+        _uploadInProgress = false;
+        _setPublishButtonsDisabled(false);
+        if (statusEl) { statusEl.textContent = '✗ Upload error: ' + err.message; statusEl.style.color = '#ef4444'; }
+      });
+  }
+
+  /* ── Featured / Hero toggles ── */
+  function toggleFeatured(row) {
+    document.getElementById('featuredToggle').classList.toggle('on');
+  }
+  function toggleHero(row) {
+    document.getElementById('heroToggle').classList.toggle('on');
+  }
+  function toggleIndianDefFeatured(row) {
+    document.getElementById('indianDefFeaturedToggle').classList.toggle('on');
+  }
+  function toggleTrendingNow(row) {
+    document.getElementById('trendingNowToggle').classList.toggle('on');
+  }
+
+  /* ── Publish / Draft ── */
+  function handlePublish()  { submitArticleForm('published'); }
+  function handleDraft()    { submitArticleForm('draft'); }
+
+  function submitArticleForm(status) {
+    // Guard: don't submit if image upload is still in progress
+    if (_uploadInProgress) {
+      showToast('Please wait — image is still uploading.', 'error');
+      return;
+    }
+    var title   = document.getElementById('artTitle').value.trim();
+    var summary = document.getElementById('artDesc').value.trim();
+    var body    = document.getElementById('artBody').value.trim();
+    var cat     = document.getElementById('artCategory').value;
+    var tag     = document.getElementById('artTag').value.trim();
+    var author  = document.getElementById('artAuthor').value.trim();
+    var dateVal = document.getElementById('artDate').value;
+    // Use the uploaded file URL if the Upload tab is active, otherwise use the pasted URL
+    var uploadPanelActive = document.getElementById('img-upload-panel').classList.contains('active');
+    var imgUrl = uploadPanelActive ? _uploadedImageUrl : document.getElementById('artImgUrl').value.trim();
+    var isHero  = document.getElementById('heroToggle').classList.contains('on');
+    var isFeat  = document.getElementById('featuredToggle').classList.contains('on');
+    var isIndianDefFeat = document.getElementById('indianDefFeaturedToggle').classList.contains('on');
+    var isTrendingNow   = document.getElementById('trendingNowToggle').classList.contains('on');
+
+    if (!title || !cat) {
+      showToast('Please fill in Title and Category.', 'error');
+      return;
+    }
+
+    // <input type="date"> always yields YYYY-MM-DD — send it as-is to satisfy backend validation
+    var pubDate = dateVal;
+
+    var FLASK = window.FLASK_BASE || 'http://127.0.0.1:5000';
+    var isWorldNews = (cat === 'world');
+    var isCyber     = (cat === 'cyber');
+    var payload, url, method;
+
+    if (isWorldNews) {
+      // World News uses its own table — map is_hero → is_trending
+      payload = {
+        title: title, summary: summary, body: body,
+        tag: tag,
+        pub_date: pubDate, image_url: imgUrl,
+        is_trending: isHero,
+        is_trending_now: isTrendingNow,
+        status: status
+      };
+      url    = FLASK + '/api/admin/world-news';
+      method = 'POST';
+      if (EDIT_ARTICLE_ID) {
+        url    = FLASK + '/api/admin/world-news/' + EDIT_ARTICLE_ID;
+        method = 'PUT';
+      }
+    } else if (isCyber) {
+      // Cyber Security uses its own table
+      payload = {
+        title: title, summary: summary, body: body,
+        tag: tag, author: author,
+        pub_date: pubDate, image_url: imgUrl,
+        is_hero: isHero, is_featured: isFeat,
+        is_trending_now: isTrendingNow,
+        status: status
+      };
+      url    = FLASK + '/api/admin/cyber';
+      method = 'POST';
+      if (EDIT_ARTICLE_ID) {
+        url    = FLASK + '/api/admin/cyber/' + EDIT_ARTICLE_ID;
+        method = 'PUT';
+      }
+    } else {
+      payload = {
+        title: title, summary: summary, body: body,
+        category: cat, tag: tag, author: author,
+        pub_date: pubDate, image_url: imgUrl,
+        is_hero: isHero, is_featured: isFeat, is_indiandef_featured: isIndianDefFeat,
+        is_trending_now: isTrendingNow,
+        status: status
+      };
+      url    = FLASK + '/api/admin/indian-defence';
+      method = 'POST';
+      if (EDIT_ARTICLE_ID) {
+        url    = FLASK + '/api/admin/indian-defence/' + EDIT_ARTICLE_ID;
+        method = 'PUT';
+      }
+    }
+
+    fetch(url, {
+      method: method,
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(payload)
+    })
+      .then(function(res) { if (!res.ok) return res.json().then(function(e) { throw new Error(e.error || res.status); }); return res.json(); })
+      .then(function() {
+        showToast(EDIT_ARTICLE_ID
+          ? 'Article updated successfully!'
+          : (status === 'published' ? 'Article published successfully!' : 'Saved as draft.'),
+          'success');
+        EDIT_ARTICLE_ID = null;
+        resetForm();
+        // Refresh articles list and dashboard stats
+        loadArticles();
+        loadDashboard();
+      })
+      .catch(function(err) {
+        showToast('Error: ' + err.message, 'error');
+      });
+  }
+
+  /* ── Edit article — load into form ── */
+  /* ── Preview article (opens article page with ?preview=1 for drafts) ── */
+  function openPreviewArticle(id, cat, status) {
+    var base = '/article/' + id;
+    if (cat === 'world' || cat === 'world_news') base += '?source=world_news';
+    if (status === 'draft') base += (base.includes('?') ? '&' : '?') + 'preview=1';
+    window.open(base, '_blank');
+  }
+
+  /* ── Quick-publish a draft article ── */
+  function quickPublish(id, cat) {
+    var FLASK = window.FLASK_BASE || 'http://127.0.0.1:5000';
+    var url = (cat === 'world')
+      ? FLASK + '/api/admin/world-news/' + id
+      : (cat === 'cyber')
+        ? FLASK + '/api/admin/cyber/' + id
+        : FLASK + '/api/admin/indian-defence/' + id;
+
+    // First fetch the article so we can re-PUT with status=published
+    fetch(url, { headers: getAdminHeaders() })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(a) {
+        var payload = Object.assign({}, a, { status: 'published' });
+        // world-news uses is_trending not is_hero
+        if (cat === 'world') { payload.is_trending = a.is_trending || a.is_hero || false; }
+        // always preserve is_trending_now across quick-publish
+        payload.is_trending_now = a.is_trending_now || false;
+        return fetch(url, {
+          method: 'PUT',
+          headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify(payload)
+        });
+      })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function() {
+        showToast('Article published!', 'success');
+        setTimeout(function() { location.reload(); }, 800);
+      })
+      .catch(function(err) { showToast('Publish failed: ' + err.message, 'error'); });
+  }
+
+  function openEditArticle(id, cat) {
+    var FLASK = window.FLASK_BASE || 'http://127.0.0.1:5000';
+    var editUrl = (cat === 'world')
+      ? FLASK + '/api/admin/world-news/' + id
+      : (cat === 'cyber')
+        ? FLASK + '/api/admin/cyber/' + id
+        : FLASK + '/api/admin/indian-defence/' + id;
+    fetch(editUrl, { headers: getAdminHeaders() })
+      .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function(a) {
+        EDIT_ARTICLE_ID = a.id;
+        document.getElementById('artTitle').value    = a.title     || '';
+        document.getElementById('artDesc').value     = a.summary   || '';
+        document.getElementById('artBody').value     = a.body      || '';
+        // World news articles use category='world', no tag/author stored
+        document.getElementById('artCategory').value = a.category  || 'world';
+        document.getElementById('artTag').value      = a.tag       || '';
+        document.getElementById('artAuthor').value   = a.author    || '';
+        document.getElementById('artImgUrl').value   = a.image_url || '';
+        // pub_date is stored as YYYY-MM-DD — assign directly to the date input
+        if (a.pub_date) {
+          document.getElementById('artDate').value = a.pub_date;
+        }
+        // World news: is_trending maps to heroToggle
+        var heroVal = (cat === 'world') ? a.is_trending : a.is_hero;
+        if (heroVal)   document.getElementById('heroToggle').classList.add('on');
+        else           document.getElementById('heroToggle').classList.remove('on');
+        if (a.is_featured) document.getElementById('featuredToggle').classList.add('on');
+        else               document.getElementById('featuredToggle').classList.remove('on');
+        if (a.is_indiandef_featured) document.getElementById('indianDefFeaturedToggle').classList.add('on');
+        else                         document.getElementById('indianDefFeaturedToggle').classList.remove('on');
+        if (a.is_trending_now) document.getElementById('trendingNowToggle').classList.add('on');
+        else                   document.getElementById('trendingNowToggle').classList.remove('on');
+        if (a.image_url)   previewFromUrl(a.image_url);
+        // Update char counts
+        updateCharCount(document.getElementById('artTitle'), 'titleCount', 160);
+        updateCharCount(document.getElementById('artDesc'),  'descCount',  320);
+        switchView('publish', null);
+        document.querySelector('.page-header-title').textContent = 'Edit Article';
+      })
+      .catch(function(err) { showToast('Could not load article: ' + err.message, 'error'); });
+  }
+
+  function resetForm() {
+    EDIT_ARTICLE_ID = null;
+    ['artTitle','artDesc','artBody','artImgUrl','artTag','artAuthor','artReadTime'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    document.getElementById('artCategory').value = '';
+    document.getElementById('urlPreview').classList.remove('visible');
+    document.getElementById('uploadPreview').classList.remove('visible');
+    document.getElementById('featuredToggle').classList.remove('on');
+    document.getElementById('heroToggle').classList.remove('on');
+    document.getElementById('indianDefFeaturedToggle').classList.remove('on');
+    document.getElementById('trendingNowToggle').classList.remove('on');
+    document.getElementById('titleCount').textContent = '0 / 160';
+    document.getElementById('descCount').textContent  = '0 / 320';
+    setTodayDate();
+    // Re-apply category defaults in case a category was pre-selected
+    var cat = document.getElementById('artCategory').value;
+    if (cat) applyCategoryDefaults(cat);
+  }
+
+  function setTodayDate() {
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('artDate').value = today;
+  }
+
+  /* ── Delete modal — article ── */
+  function openDeleteArticleModal(id, cat) {
+    DELETE_ARTICLE_ID = id;
+    DELETE_ARTICLE_CAT = cat || null;
+    document.getElementById('deleteModal').classList.add('open');
+  }
+  function openDeleteModal()  { document.getElementById('deleteModal').classList.add('open'); }
+  function closeDeleteModal() {
+    document.getElementById('deleteModal').classList.remove('open');
+    DELETE_ARTICLE_ID = null;
+    DELETE_ARTICLE_CAT = null;
+  }
+  function confirmDelete() {
+    if (!DELETE_ARTICLE_ID) { closeDeleteModal(); return; }
+    var FLASK = window.FLASK_BASE || 'http://127.0.0.1:5000';
+    var delUrl = (DELETE_ARTICLE_CAT === 'world')
+      ? FLASK + '/api/admin/world-news/' + DELETE_ARTICLE_ID
+      : (DELETE_ARTICLE_CAT === 'cyber')
+        ? FLASK + '/api/admin/cyber/' + DELETE_ARTICLE_ID
+        : FLASK + '/api/admin/indian-defence/' + DELETE_ARTICLE_ID;
+    fetch(delUrl, { method: 'DELETE', headers: getAdminHeaders() })
+      .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function() {
+        closeDeleteModal();
+        showToast('Article deleted.', 'error');
+        loadArticles(getCat(), '', getQ(), getFlag());
+        loadDashboard();
+      })
+      .catch(function(err) {
+        closeDeleteModal();
+        showToast('Delete failed: ' + err.message, 'error');
+      });
+  }
+
+  /* ── Filter / search — now hits the DB ── */
+  function getFlag() { return document.getElementById('artFilterFlag') ? document.getElementById('artFilterFlag').value : ''; }
+  function getCat()  { return document.getElementById('artFilterCat')  ? document.getElementById('artFilterCat').value  : ''; }
+
+  function getQ()    { return document.getElementById('artSearchInput') ? document.getElementById('artSearchInput').value : ''; }
+
+  function filterArticles(cat)        { loadArticles(cat,      '',        getQ(), getFlag()); }
+  function filterArticlesByFlag(flag) { loadArticles(getCat(), '',        getQ(), flag);      }
+  function liveSearch(q)              { loadArticles(getCat(), '',        q,      getFlag()); }
+
+  /* ── Toast ── */
+  function showToast(msg, type) {
+    var toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('toastIcon').textContent = type === 'success' ? '✓' : '✕';
+    toast.className = 'toast ' + type + ' show';
+    setTimeout(function() { toast.className = 'toast ' + type; }, 3200);
+  }
+
+  /* ── Close modal on overlay click ── */
+  document.getElementById('deleteModal').addEventListener('click', function(e) {
+    if (e.target === this) closeDeleteModal();
+  });
+
+  /* ── Keyboard shortcuts ── */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { closeDeleteModal(); closeGlobeModal(); }
+  });
+
+  /* ════════════════════════════════════════════════════════
+     GLOBE FACTS — Admin CRUD  (connects to Flask + Neon DB)
+  ════════════════════════════════════════════════════════ */
+
+  var FLASK_BASE = window.FLASK_BASE;
+
+  /* ── Fetch & render all facts ── */
+  function loadGlobeFacts() {
+    var region = document.getElementById('globeFilterRegion').value;
+    var tag    = document.getElementById('globeFilterTag').value;
+    var tbody  = document.getElementById('globeFactsBody');
+    var banner = document.getElementById('globeApiBanner');
+
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">Loading…</td></tr>';
+    banner.style.display = 'none';
+
+    fetch(FLASK_BASE + '/api/admin/globe-facts', { headers: getAdminHeaders() })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(facts) {
+        // Client-side filter by region / tag dropdowns
+        if (region) facts = facts.filter(function(f) { return f.region === region; });
+        if (tag)    facts = facts.filter(function(f) { return f.tag === tag; });
+
+        document.getElementById('globeCount').textContent = 'Showing ' + facts.length + ' facts';
+
+        if (!facts.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">No facts found.</td></tr>';
+          return;
+        }
+
+        var regionBadge = {
+          india: '<span class="badge" style="background:rgba(46,139,87,.12);color:#1a6640;">India</span>',
+          world: '<span class="badge" style="background:rgba(26,111,168,.12);color:#124e78;">World</span>'
+        };
+        var tagBadge = {
+          defence: '<span class="badge badge-army">Defence</span>',
+          cyber:   '<span class="badge badge-cyber">Cyber</span>'
+        };
+
+        tbody.innerHTML = facts.map(function(f) {
+          return '<tr>' +
+            '<td style="font-size:12px;color:var(--text-muted);">#' + f.id + '</td>' +
+            '<td>' + (regionBadge[f.region] || f.region) + '</td>' +
+            '<td>' + (tagBadge[f.tag] || f.tag) + '</td>' +
+            '<td style="font-size:13px;line-height:1.5;">' + f.fact_text + '</td>' +
+            '<td><div class="tbl-actions">' +
+              '<button class="tbl-btn" onclick="editGlobeFact(' + f.id + ',\'' + escapeAttr(f.region) + '\',\'' + escapeAttr(f.tag) + '\',\'' + escapeAttr(f.fact_text) + '\')">Edit</button>' +
+              '<button class="tbl-btn danger" onclick="deleteGlobeFact(' + f.id + ')">Delete</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      })
+      .catch(function(err) {
+        banner.style.display = 'block';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--accent);">Could not load facts from server.</td></tr>';
+        document.getElementById('globeCount').textContent = '—';
+        console.error('Globe facts load error:', err);
+      });
+  }
+
+  function escapeAttr(str) {
+    return String(str).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  }
+
+  /* ── Modal open / close ── */
+  function openGlobeModal() {
+    document.getElementById('globeModalTitle').textContent = 'Add Globe Fact';
+    document.getElementById('globeEditId').value = '';
+    document.getElementById('globeRegion').value = '';
+    document.getElementById('globeTag').value = '';
+    document.getElementById('globeFactText').value = '';
+    document.getElementById('globeModal').style.display = 'flex';
+  }
+
+  function closeGlobeModal() {
+    document.getElementById('globeModal').style.display = 'none';
+  }
+
+  function editGlobeFact(id, region, tag, text) {
+    document.getElementById('globeModalTitle').textContent = 'Edit Globe Fact #' + id;
+    document.getElementById('globeEditId').value = id;
+    document.getElementById('globeRegion').value = region;
+    document.getElementById('globeTag').value = tag;
+    document.getElementById('globeFactText').value = text;
+    document.getElementById('globeModal').style.display = 'flex';
+  }
+
+  /* ── Save (create or update) ── */
+  function saveGlobeFact() {
+    var id        = document.getElementById('globeEditId').value;
+    var region    = document.getElementById('globeRegion').value;
+    var tag       = document.getElementById('globeTag').value;
+    var fact_text = document.getElementById('globeFactText').value.trim();
+
+    if (!region || !tag || !fact_text) {
+      showToast('Please fill in all fields.', 'error');
+      return;
+    }
+
+    var isEdit  = !!id;
+    var url     = FLASK_BASE + '/api/admin/globe-facts' + (isEdit ? '/' + id : '');
+    var method  = isEdit ? 'PUT' : 'POST';
+
+    fetch(url, {
+      method: method,
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ region: region, tag: tag, fact_text: fact_text })
+    })
+      .then(function(res) {
+        if (!res.ok) return res.json().then(function(e) { throw new Error(e.error || 'Server error'); });
+        return res.json();
+      })
+      .then(function() {
+        closeGlobeModal();
+        showToast(isEdit ? 'Fact updated successfully!' : 'Fact added successfully!', 'success');
+        loadGlobeFacts();
+      })
+      .catch(function(err) {
+        showToast('Error: ' + err.message, 'error');
+      });
+  }
+
+  /* ── Delete ── */
+  function deleteGlobeFact(id) {
+    if (!confirm('Delete fact #' + id + '? This cannot be undone.')) return;
+
+    fetch(FLASK_BASE + '/api/admin/globe-facts/' + id, { method: 'DELETE', headers: getAdminHeaders() })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function() {
+        showToast('Fact deleted.', 'error');
+        loadGlobeFacts();
+      })
+      .catch(function(err) {
+        showToast('Delete failed: ' + err.message, 'error');
+      });
+  }
+
+  /* ── Close globe modal on overlay click ── */
+  document.getElementById('globeModal').addEventListener('click', function(e) {
+    if (e.target === this) closeGlobeModal();
+  });
+
+  /* ════════════════════════════════════════════════════════
+     PHOTO STRIP — Admin CRUD  (connects to Flask + Neon DB)
+  ════════════════════════════════════════════════════════ */
+
+  var CAT_BADGE_MAP = {
+    'Indian Defence':   '<span class="badge badge-airforce">Indian Defence</span>',
+    'Indian Army':      '<span class="badge badge-army">Indian Army</span>',
+    'Indian Navy':      '<span class="badge badge-navy">Indian Navy</span>',
+    'Indian Air Force': '<span class="badge badge-airforce">Indian Air Force</span>',
+    'DRDO & R&D':       '<span class="badge" style="background:rgba(142,68,173,.12);color:#6c3483;">DRDO &amp; R&amp;D</span>',
+    'Cyber Security':   '<span class="badge badge-cyber">Cyber Security</span>',
+    'World Affairs':    '<span class="badge badge-world">World Affairs</span>',
+  };
+
+  function loadPhotoStripAdmin() {
+    var filterCat = document.getElementById('stripFilterCat').value;
+    var tbody     = document.getElementById('stripTableBody');
+    var banner    = document.getElementById('stripApiBanner');
+
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted);">Loading…</td></tr>';
+    banner.style.display = 'none';
+
+    fetch(FLASK_BASE + '/api/admin/photo-strip', { headers: getAdminHeaders() })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(items) {
+        if (filterCat) items = items.filter(function(i) { return i.category === filterCat; });
+
+        document.getElementById('stripCount').textContent = 'Showing ' + items.length + ' items';
+
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted);">No items found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = items.map(function(item) {
+          return '<tr>' +
+            '<td style="font-size:12px;color:var(--text-muted);">#' + item.id + '</td>' +
+            '<td><img class="art-thumb" src="' + item.image_url + '" alt="" style="width:64px;height:40px;object-fit:cover;border-radius:4px;"></td>' +
+            '<td style="font-size:13px;line-height:1.4;">' + item.title + '</td>' +
+            '<td>' + (CAT_BADGE_MAP[item.category] || item.category) + '</td>' +
+            '<td style="font-size:12px;color:var(--text-muted);">' + item.pub_date + '</td>' +
+            '<td style="font-size:12px;text-align:center;">' + item.sort_order + '</td>' +
+            '<td><div class="tbl-actions">' +
+              '<button class="tbl-btn" onclick="editStripItem(' + item.id + ')">Edit</button>' +
+              '<button class="tbl-btn danger" onclick="deleteStripItem(' + item.id + ')">Delete</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      })
+      .catch(function(err) {
+        banner.style.display = 'block';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--accent);">Could not load items from server.</td></tr>';
+        document.getElementById('stripCount').textContent = '—';
+        console.error('Photo strip load error:', err);
+      });
+  }
+
+  /* ── Strip image upload state ── */
+  var _stripUploadedUrl   = '';
+  var _stripUploadPending = false;
+
+  /* ── Switch between URL and Upload panels in strip modal ── */
+  function switchStripImgMethod(method) {
+    var urlPanel    = document.getElementById('strip-img-url-panel');
+    var uploadPanel = document.getElementById('strip-img-upload-panel');
+    var tabUrl      = document.getElementById('stripTabUrl');
+    var tabUpload   = document.getElementById('stripTabUpload');
+    if (method === 'url') {
+      urlPanel.classList.add('active');    uploadPanel.classList.remove('active');
+      tabUrl.classList.add('active');      tabUpload.classList.remove('active');
+    } else {
+      uploadPanel.classList.add('active'); urlPanel.classList.remove('active');
+      tabUpload.classList.add('active');   tabUrl.classList.remove('active');
+    }
+  }
+
+  /* ── Drag-and-drop helpers for strip upload ── */
+  function handleStripDragOver(e) {
+    e.preventDefault();
+    document.getElementById('stripDropZone').classList.add('dragover');
+  }
+  function handleStripDragLeave(e) {
+    document.getElementById('stripDropZone').classList.remove('dragover');
+  }
+  function handleStripDrop(e) {
+    e.preventDefault();
+    document.getElementById('stripDropZone').classList.remove('dragover');
+    var file = e.dataTransfer.files[0];
+    if (file) _stripUploadFile(file);
+  }
+  function handleStripFileSelect(e) {
+    var file = e.target.files[0];
+    if (file) _stripUploadFile(file);
+  }
+
+  function _stripSetSaveDisabled(disabled) {
+    var btn = document.querySelector('#stripItemModal .modal-confirm');
+    if (!btn) return;
+    btn.disabled    = disabled;
+    btn.style.opacity = disabled ? '0.5' : '';
+    btn.style.cursor  = disabled ? 'not-allowed' : '';
+  }
+
+  function _stripUploadFile(file) {
+    // Local preview
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var prev = document.getElementById('stripUploadPreview');
+      prev.src = e.target.result;
+      prev.classList.add('visible');
+    };
+    reader.readAsDataURL(file);
+
+    // Upload to server
+    var statusEl = document.getElementById('stripUploadStatus');
+    statusEl.textContent = 'Uploading…';
+    statusEl.style.color = 'var(--text-muted)';
+    _stripUploadedUrl   = '';
+    _stripUploadPending = true;
+    _stripSetSaveDisabled(true);
+
+    var formData = new FormData();
+    formData.append('image', file);
+    fetch('/api/admin/upload-image', { method: 'POST', headers: getAdminHeaders(), body: formData })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        _stripUploadPending = false;
+        _stripSetSaveDisabled(false);
+        if (data.url) {
+          _stripUploadedUrl = data.url;
+          statusEl.textContent = '✓ Image uploaded';
+          statusEl.style.color = '#22c55e';
+        } else {
+          statusEl.textContent = '✗ Upload failed: ' + (data.error || 'unknown');
+          statusEl.style.color = '#ef4444';
+        }
+      })
+      .catch(function(err) {
+        _stripUploadPending = false;
+        _stripSetSaveDisabled(false);
+        statusEl.textContent = '✗ Upload error: ' + err.message;
+        statusEl.style.color = '#ef4444';
+      });
+  }
+
+  /* ── Image preview (URL panel) ── */
+  function previewStripImg(url) {
+    var img = document.getElementById('stripImgPreview');
+    if (url && url.startsWith('http')) {
+      img.src = url;
+      img.classList.add('visible');
+      img.onerror = function() { img.classList.remove('visible'); };
+    } else {
+      img.classList.remove('visible');
+    }
+  }
+
+  /* ── Reset strip modal to clean state ── */
+  function _resetStripModal() {
+    _stripUploadedUrl   = '';
+    _stripUploadPending = false;
+    switchStripImgMethod('url');
+    document.getElementById('stripImageUrl').value      = '';
+    document.getElementById('stripImgPreview').classList.remove('visible');
+    document.getElementById('stripUploadPreview').classList.remove('visible');
+    document.getElementById('stripUploadStatus').textContent = '';
+    document.getElementById('stripFileInput').value     = '';
+    _stripSetSaveDisabled(false);
+  }
+
+  /* ── Modal open / close ── */
+  function openStripItemModal() {
+    document.getElementById('stripItemModalTitle').textContent = 'Add Strip Item';
+    document.getElementById('stripEditId').value       = '';
+    document.getElementById('stripTitle').value        = '';
+    document.getElementById('stripCategory').value     = '';
+    document.getElementById('stripPubDate').value      = '';
+    document.getElementById('stripDescription').value  = '';
+    document.getElementById('stripSortOrder').value    = '0';
+    _resetStripModal();
+    document.getElementById('stripItemModal').style.display = 'flex';
+  }
+
+  function closeStripItemModal() {
+    document.getElementById('stripItemModal').style.display = 'none';
+  }
+
+  /* ── Populate modal for editing ── */
+  function editStripItem(id) {
+    fetch(FLASK_BASE + '/api/admin/photo-strip', { headers: getAdminHeaders() })
+      .then(function(res) { return res.json(); })
+      .then(function(items) {
+        var item = items.find(function(i) { return i.id === id; });
+        if (!item) { showToast('Item not found.', 'error'); return; }
+
+        document.getElementById('stripItemModalTitle').textContent = 'Edit Strip Item #' + id;
+        document.getElementById('stripEditId').value       = item.id;
+        document.getElementById('stripTitle').value        = item.title;
+        document.getElementById('stripCategory').value     = item.category;
+        document.getElementById('stripPubDate').value      = item.pub_date;
+        document.getElementById('stripDescription').value  = item.description;
+        document.getElementById('stripSortOrder').value    = item.sort_order;
+        _resetStripModal();
+        // Pre-fill URL tab with existing image
+        document.getElementById('stripImageUrl').value = item.image_url;
+        previewStripImg(item.image_url);
+        document.getElementById('stripItemModal').style.display = 'flex';
+      })
+      .catch(function() { showToast('Could not load item data.', 'error'); });
+  }
+
+  /* ── Save (create or update) ── */
+  function saveStripItem() {
+    if (_stripUploadPending) {
+      showToast('Please wait — image is still uploading.', 'error');
+      return;
+    }
+
+    var id          = document.getElementById('stripEditId').value;
+    var title       = document.getElementById('stripTitle').value.trim();
+    var category    = document.getElementById('stripCategory').value;
+    var pub_date    = document.getElementById('stripPubDate').value.trim();
+    var description = document.getElementById('stripDescription').value.trim();
+    var sort_order  = parseInt(document.getElementById('stripSortOrder').value, 10) || 0;
+
+    // Resolve image_url from whichever panel is active
+    var uploadActive = document.getElementById('strip-img-upload-panel').classList.contains('active');
+    var image_url = uploadActive
+      ? _stripUploadedUrl
+      : document.getElementById('stripImageUrl').value.trim();
+
+    if (!title || !category || !pub_date || !description || !image_url) {
+      showToast('Please fill in all required fields.', 'error');
+      return;
+    }
+
+    var isEdit = !!id;
+    var url    = FLASK_BASE + '/api/admin/photo-strip' + (isEdit ? '/' + id : '');
+    var method = isEdit ? 'PUT' : 'POST';
+
+    fetch(url, {
+      method: method,
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ title: title, category: category, pub_date: pub_date,
+                             description: description, image_url: image_url, sort_order: sort_order }, { headers: getAdminHeaders() })
+    })
+      .then(function(res) {
+        if (!res.ok) return res.json().then(function(e) { throw new Error(e.error || 'Server error'); });
+        return res.json();
+      })
+      .then(function() {
+        closeStripItemModal();
+        showToast(isEdit ? 'Strip item updated!' : 'Strip item added!', 'success');
+        loadPhotoStripAdmin();
+      })
+      .catch(function(err) {
+        showToast('Error: ' + err.message, 'error');
+      });
+  }
+
+  /* ── Delete ── */
+  function deleteStripItem(id) {
+    if (!confirm('Delete strip item #' + id + '? This cannot be undone.')) return;
+
+    fetch(FLASK_BASE + '/api/admin/photo-strip/' + id, { method: 'DELETE', headers: getAdminHeaders() })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function() {
+        showToast('Strip item deleted.', 'error');
+        loadPhotoStripAdmin();
+      })
+      .catch(function(err) {
+        showToast('Delete failed: ' + err.message, 'error');
+      });
+  }
+
+  /* ── Close strip modal on overlay click ── */
+  document.getElementById('stripItemModal').addEventListener('click', function(e) {
+    if (e.target === this) closeStripItemModal();
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     EXPERT VOICES — localStorage-backed
+  ══════════════════════════════════════════════════════════ */
+
+  /* ══════════════════════════════════════════════════════
+     EXPERT VOICES — DB-backed via Flask API
+  ══════════════════════════════════════════════════════ */
+  var VOICE_EDIT_ID  = null;   // null = add, number = edit
+  var VOICE_IMG_DATA = '';     // base64 or URL for current modal
+  var _voicesCache   = [];     // in-memory list after last fetch
+
+  function getInitials(name) {
+    var words = (name || 'EV').split(' ').filter(function(w){ return w && /^[A-Za-z]/.test(w); });
+    return words.slice(-2).map(function(w){ return w[0]; }).join('').toUpperCase() || 'EV';
+  }
+
+  function loadExpertVoicesAdmin() {
+    var grid = document.getElementById('voicesGrid');
+    grid.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:24px;">Loading…</div>';
+    fetch('/api/admin/expert-voices', { cache: 'no-store', headers: getAdminHeaders() })
+      .then(function(r){ return r.json(); })
+      .then(function(voices){
+        _voicesCache = voices;
+        renderVoicesGrid();
+      })
+      .catch(function(){
+        grid.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:24px;">Could not load expert voices. Check server.</div>';
+      });
+  }
+
+  function renderVoicesGrid() {
+    var grid = document.getElementById('voicesGrid');
+    if (!_voicesCache.length) {
+      grid.innerHTML = '<div style="color:var(--text-muted);font-size:14px;padding:24px;">No expert voices yet. Click "Add Voice" to get started.</div>';
+      return;
+    }
+    grid.innerHTML = _voicesCache.map(function(v) {
+      var avatarHtml = v.img_url
+        ? '<img src="'+v.img_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" alt="">'
+        : '<span style="font-size:15px;font-weight:800;color:#fff;">'+getInitials(v.name)+'</span>';
+      return '<div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;display:flex;flex-direction:column;gap:10px;overflow:hidden;min-width:0;">' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+          '<div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;">'+avatarHtml+'</div>' +
+          '<div><div style="font-size:13.5px;font-weight:700;color:var(--primary);word-break:break-word;overflow-wrap:anywhere;">'+v.name+'</div><div style="font-size:11.5px;color:var(--text-muted);">'+v.role+'</div></div>' +
+        '</div>' +
+        '<div style="font-size:13px;color:var(--text);font-style:italic;line-height:1.6;word-break:break-word;overflow-wrap:anywhere;">"'+v.quote+'"</div>' +
+        (v.tag ? '<span style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(192,57,43,.3);padding:3px 9px;border-radius:20px;align-self:flex-start;">'+v.tag+'</span>' : '') +
+        '<div style="display:flex;gap:8px;margin-top:4px;">' +
+          '<button class="tbl-btn" onclick="openVoiceModal('+v.id+')">Edit</button>' +
+          '<button class="tbl-btn danger" onclick="deleteVoice('+v.id+')">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function openVoiceModal(id) {
+    VOICE_EDIT_ID  = id || null;
+    VOICE_IMG_DATA = '';
+    var modal = document.getElementById('voiceModal');
+    var title = document.getElementById('voiceModalTitle');
+
+    if (id) {
+      var v = _voicesCache.find(function(x){ return x.id === id; });
+      if (!v) return;
+      title.textContent = 'Edit Expert Voice';
+      document.getElementById('voiceName').value   = v.name    || '';
+      document.getElementById('voiceRole').value   = v.role    || '';
+      document.getElementById('voiceQuote').value  = v.quote   || '';
+      document.getElementById('voiceTag').value    = v.tag     || '';
+      document.getElementById('voiceImgUrl').value = (v.img_url && v.img_url.startsWith('http')) ? v.img_url : '';
+      VOICE_IMG_DATA = v.img_url || '';
+      renderVoiceAvatarPreview(v.img_url, v.name);
+    } else {
+      title.textContent = 'Add Expert Voice';
+      document.getElementById('voiceName').value   = '';
+      document.getElementById('voiceRole').value   = '';
+      document.getElementById('voiceQuote').value  = '';
+      document.getElementById('voiceTag').value    = '';
+      document.getElementById('voiceImgUrl').value = '';
+      renderVoiceAvatarPreview('', '');
+    }
+    modal.style.display = 'flex';
+  }
+
+  function closeVoiceModal() {
+    document.getElementById('voiceModal').style.display = 'none';
+  }
+
+  function renderVoiceAvatarPreview(img, name) {
+    var initials = document.getElementById('voiceAvatarInitials');
+    var imgEl    = document.getElementById('voiceAvatarImg');
+    if (img) {
+      imgEl.src = img; imgEl.style.display = 'block'; initials.style.display = 'none';
+    } else {
+      imgEl.style.display = 'none'; imgEl.src = '';
+      initials.style.display = '';
+      initials.textContent = getInitials(name || 'EV');
+    }
+  }
+
+  function updateVoiceInitials() {
+    if (!VOICE_IMG_DATA) {
+      document.getElementById('voiceAvatarInitials').textContent = getInitials(document.getElementById('voiceName').value || 'EV');
+    }
+  }
+
+  function onVoiceImgUrlChange(url) {
+    if (url && url.startsWith('http')) {
+      VOICE_IMG_DATA = url;
+      renderVoiceAvatarPreview(url, document.getElementById('voiceName').value);
+    } else {
+      VOICE_IMG_DATA = '';
+      renderVoiceAvatarPreview('', document.getElementById('voiceName').value);
+    }
+  }
+
+  function onVoiceImgFileSelect(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      VOICE_IMG_DATA = ev.target.result;
+      renderVoiceAvatarPreview(VOICE_IMG_DATA, document.getElementById('voiceName').value);
+      document.getElementById('voiceImgUrl').value = '';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveVoice() {
+    var name  = document.getElementById('voiceName').value.trim();
+    var role  = document.getElementById('voiceRole').value.trim();
+    var quote = document.getElementById('voiceQuote').value.trim();
+    var tag   = document.getElementById('voiceTag').value.trim();
+    if (!name || !role || !quote) { showToast('Name, Role and Quote are required.', true); return; }
+
+    // If VOICE_IMG_DATA is a base64 data URL (file upload), push to Cloudinary first
+    if (VOICE_IMG_DATA && VOICE_IMG_DATA.startsWith('data:')) {
+      var btn = document.querySelector('#voiceModal .modal-confirm');
+      if (btn) { btn.disabled = true; btn.textContent = 'Uploading…'; }
+
+      // Convert base64 data URL to a File blob and POST to /api/admin/upload-image
+      fetch(VOICE_IMG_DATA)
+        .then(function(r){ return r.blob(); })
+        .then(function(blob){
+          var formData = new FormData();
+          formData.append('image', blob, 'avatar.jpg');
+          return fetch('/api/admin/upload-image', { method: 'POST', headers: getAdminHeaders(), body: formData });
+        })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(data){
+          VOICE_IMG_DATA = data.url;
+          if (btn) { btn.disabled = false; btn.textContent = 'Save Voice'; }
+          _doSaveVoice(name, role, quote, tag);
+        })
+        .catch(function(){
+          if (btn) { btn.disabled = false; btn.textContent = 'Save Voice'; }
+          showToast('Image upload failed. Check server.', true);
+        });
+    } else {
+      _doSaveVoice(name, role, quote, tag);
+    }
+  }
+
+  function _doSaveVoice(name, role, quote, tag) {
+    var payload = { name:name, role:role, quote:quote, tag:tag, img_url: VOICE_IMG_DATA };
+    var url    = VOICE_EDIT_ID ? '/api/admin/expert-voices/' + VOICE_EDIT_ID : '/api/admin/expert-voices';
+    var method = VOICE_EDIT_ID ? 'PUT' : 'POST';
+
+    fetch(url, { method:method, headers: getAdminHeaders({'Content-Type':'application/json'}), body:JSON.stringify(payload) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(){
+        closeVoiceModal();
+        loadExpertVoicesAdmin();
+        showToast(VOICE_EDIT_ID ? 'Expert voice updated.' : 'Expert voice added.');
+      })
+      .catch(function(){ showToast('Save failed. Check server.', true); });
+  }
+
+  function deleteVoice(id) {
+    if (!confirm('Delete this expert voice?')) return;
+    fetch('/api/admin/expert-voices/' + id, { method: 'DELETE', headers: getAdminHeaders() })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(){
+        loadExpertVoicesAdmin();
+        showToast('Expert voice deleted.');
+      })
+      .catch(function(){ showToast('Delete failed. Check server.', true); });
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     PAGINATION — ALL ARTICLES TABLE
+  ══════════════════════════════════════════════════════════ */
+  var PAGE_SIZE    = 15;
+  var currentPage  = 1;
+  var pagedList    = [];   // the current filtered list being paginated
+
+  function renderArticlesTable(list) {
+    pagedList   = list || ARTICLES;
+    currentPage = 1;
+    renderPage(currentPage);
+  }
+
+  function renderPage(page) {
+    var total  = pagedList.length;
+    var pages  = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    page       = Math.min(Math.max(1, page), pages);
+    currentPage = page;
+
+    var start  = (page - 1) * PAGE_SIZE;
+    var slice  = pagedList.slice(start, start + PAGE_SIZE);
+
+    var tbody  = document.getElementById('articlesTableBody');
+    var count  = document.getElementById('articlesCount');
+    count.textContent = 'Showing ' + (total ? (start + 1) + '–' + Math.min(start + PAGE_SIZE, total) : 0) + ' of ' + total + ' article' + (total !== 1 ? 's' : '');
+
+    tbody.innerHTML = slice.map(function(a, i) {
+      var serial = start + i + 1;
+      var cat   = a.category || a.cat || '';
+      var flags = '';
+      if (a.is_hero)               flags += '<span class="badge" style="background:rgba(230,126,34,.15);color:#b5621a;margin-left:4px;">⭐ Hero</span>';
+      if (a.is_indiandef_featured)  flags += '<span class="badge" style="background:rgba(26,111,168,.15);color:#155a8a;margin-left:4px;">🇮🇳 Featured</span>';
+      if (a.is_trending_now)        flags += '<span class="badge" style="background:rgba(231,76,60,.13);color:#c0392b;margin-left:4px;">🔥 Trending Now</span>';
+      return '<tr>' +
+        '<td style="font-size:12px;font-weight:700;color:var(--text-muted);text-align:center;">' + serial + '</td>' +
+        '<td><img class="art-thumb" src="' + (a.image_url || a.thumb || '') + '" alt="" onerror="this.style.display=\'none\'"></td>' +
+        '<td class="art-title-cell"><div class="art-title-text">' + a.title + '</div>' + flags + '</td>' +
+        '<td>' + (catBadge[cat] || '<span class="badge">' + cat + '</span>') + '</td>' +
+        '<td style="font-size:12px;color:var(--text-muted);">' + (a.author || '') + '</td>' +
+        '<td><span class="art-date">' + (a.pub_date || a.date || '') + '</span></td>' +
+        '<td>' + (statusBadge[a.status] || '') + '</td>' +
+        '<td><div class="tbl-actions">' +
+          '<button class="tbl-btn" onclick="openEditArticle(' + a.id + ',\'' + (a.category||'') + '\')">Edit</button>' +
+          '<button class="tbl-btn" onclick="openPreviewArticle(' + a.id + ',\'' + (a.category||'') + '\',\'' + (a.status||'') + '\')" title="Preview article">Preview</button>' +
+          (a.status === 'draft' ? '<button class="tbl-btn" style="color:#1a7a40;border-color:#1a7a40;" onclick="quickPublish(' + a.id + ',\'' + (a.category||'') + '\')">Publish</button>' : '') +
+          '<button class="tbl-btn danger" onclick="openDeleteArticleModal(' + a.id + ',\'' + (a.category||'') + '\')">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join('') || '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;">No articles found.</td></tr>';
+
+    // Render pagination controls
+    var pgEl = document.getElementById('articlesPagination');
+    if (!pgEl) return;
+    if (pages <= 1) { pgEl.innerHTML = ''; return; }
+
+    var html = '<button class="pg-btn" onclick="renderPage(' + (page - 1) + ')" ' + (page === 1 ? 'disabled' : '') + '>‹</button>';
+    // Show up to 7 page buttons with ellipsis
+    var shown = [];
+    for (var i = 1; i <= pages; i++) {
+      if (i === 1 || i === pages || (i >= page - 2 && i <= page + 2)) shown.push(i);
+    }
+    var prev = 0;
+    shown.forEach(function(i) {
+      if (prev && i - prev > 1) html += '<button class="pg-btn" disabled style="border:none;cursor:default;">…</button>';
+      html += '<button class="pg-btn' + (i === page ? ' active' : '') + '" onclick="renderPage(' + i + ')">' + i + '</button>';
+      prev = i;
+    });
+    html += '<button class="pg-btn" onclick="renderPage(' + (page + 1) + ')" ' + (page === pages ? 'disabled' : '') + '>›</button>';
+    pgEl.innerHTML = html;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     DYNAMIC GREETING
+  ══════════════════════════════════════════════════════════ */
+  function updateDashboardGreeting() {
+    var h = new Date().getHours();
+    var greeting = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    var el = document.getElementById('dashGreeting');
+    if (el) el.textContent = greeting + ', Admin';
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     AUTO-REFRESH DASHBOARD (every 60 s while on that view)
+  ══════════════════════════════════════════════════════════ */
+  var _dashRefreshTimer = null;
+
+  function startDashboardAutoRefresh() {
+    stopDashboardAutoRefresh();
+    _dashRefreshTimer = setInterval(function() {
+      var dashView = document.getElementById('view-dashboard');
+      if (dashView && dashView.classList.contains('active')) {
+        loadDashboard();
+      }
+    }, 60000);
+  }
+
+  function stopDashboardAutoRefresh() {
+    if (_dashRefreshTimer) { clearInterval(_dashRefreshTimer); _dashRefreshTimer = null; }
+  }
+
+
+
+  var CAT_CONFIG = {
+    army:     { label: 'Army',      color: '#2E8B57' },
+    navy:     { label: 'Navy',      color: '#1A6FA8' },
+    airforce: { label: 'Air Force', color: 'var(--accent-2)' },
+    cyber:    { label: 'Cyber',     color: 'var(--accent)' },
+    world:    { label: 'World',     color: 'var(--primary)' },
+    drdo:     { label: 'DRDO',      color: '#8E44AD' },
+  };
+
+  /* ══════════════════════════════════════════════════════════
+     DRAFTS VIEW
+  ══════════════════════════════════════════════════════════ */
+  var ALL_DRAFTS    = [];   // full list from API
+  var DRAFTS_PAGED  = [];   // filtered/searched slice
+  var DRAFTS_PAGE   = 1;
+  var DRAFTS_PAGE_SIZE = 15;
+
+  function loadDrafts(cat) {
+    var FLASK = window.FLASK_BASE || 'http://127.0.0.1:5000';
+    // Reset search box
+    var si = document.getElementById('draftSearchInput');
+    if (si) si.value = '';
+
+    document.getElementById('draftsTableBody').innerHTML =
+      '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;">Loading…</td></tr>';
+    document.getElementById('draftsCount').textContent = 'Loading…';
+
+    var filterCat = cat || (document.getElementById('draftFilterCat') ? document.getElementById('draftFilterCat').value : '');
+
+    // Helper: fetch every page from a draft endpoint
+    function draftFetchAll(baseUrl) {
+      return fetch(baseUrl + '&page=1', { headers: getAdminHeaders() })
+        .then(function(r) { return r.ok ? r.json() : {items:[], total:0, page_size:100}; })
+        .then(function(first) {
+          var items     = first.items || first;
+          var total     = first.total     || items.length;
+          var page_size = first.page_size || 100;
+          var pages     = Math.ceil(total / page_size);
+          if (pages <= 1) return items;
+          var extra = [];
+          for (var p = 2; p <= pages; p++) {
+            (function(pn) {
+              extra.push(
+                fetch(baseUrl + '&page=' + pn, { headers: getAdminHeaders() })
+                  .then(function(r) { return r.ok ? r.json() : {items:[]}; })
+                  .then(function(d) { return d.items || []; })
+              );
+            })(p);
+          }
+          return Promise.all(extra).then(function(rest) {
+            return rest.reduce(function(acc, pg) { return acc.concat(pg); }, items);
+          });
+        });
+    }
+
+    // Fetch drafts from all three sources — all pages — in parallel
+    Promise.all([
+      draftFetchAll(FLASK + '/api/admin/indian-defence?status=draft'),
+      draftFetchAll(FLASK + '/api/admin/cyber?status=draft'),
+      draftFetchAll(FLASK + '/api/admin/world-news?status=draft')
+    ]).then(function(results) {
+      var defDrafts   = results[0];
+      var cyberDrafts = results[1].map(function(a){ return Object.assign({}, a, { category: 'cyber' }); });
+      var worldDrafts = results[2].map(function(a){ return Object.assign({}, a, { category: 'world', is_hero: a.is_trending }); });
+
+      ALL_DRAFTS = defDrafts.concat(cyberDrafts, worldDrafts)
+        .filter(function(a){ return a.status === 'draft'; })
+        .sort(function(a, b){ return new Date(b.created_at || b.pub_date || 0) - new Date(a.created_at || a.pub_date || 0); });
+
+      // Update sidebar badge
+      var badge = document.getElementById('draftsBadge');
+      if (badge) {
+        badge.textContent = ALL_DRAFTS.length;
+        badge.style.display = ALL_DRAFTS.length ? 'inline-block' : 'none';
+      }
+
+      var filtered = filterCat
+        ? ALL_DRAFTS.filter(function(a){ return a.category === filterCat; })
+        : ALL_DRAFTS;
+
+      renderDraftsTable(filtered);
+    }).catch(function(err) {
+      console.warn('loadDrafts failed:', err);
+      document.getElementById('draftsTableBody').innerHTML =
+        '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--accent);font-size:13px;">⚠ Could not load drafts. Is Flask running?</td></tr>';
+      document.getElementById('draftsCount').textContent = 'Error';
+    });
+  }
+
+  function searchDrafts(q) {
+    var filterCat = document.getElementById('draftFilterCat') ? document.getElementById('draftFilterCat').value : '';
+    var lower = q.toLowerCase();
+    var filtered = ALL_DRAFTS.filter(function(a) {
+      var matchCat = !filterCat || a.category === filterCat;
+      var matchQ   = !q || (a.title||'').toLowerCase().includes(lower) || (a.summary||'').toLowerCase().includes(lower) || (a.author||'').toLowerCase().includes(lower);
+      return matchCat && matchQ;
+    });
+    renderDraftsTable(filtered);
+  }
+
+  function renderDraftsTable(list) {
+    DRAFTS_PAGED = list;
+    DRAFTS_PAGE  = 1;
+    renderDraftsPage(1);
+  }
+
+  function renderDraftsPage(page) {
+    var total  = DRAFTS_PAGED.length;
+    var pages  = Math.max(1, Math.ceil(total / DRAFTS_PAGE_SIZE));
+    page       = Math.min(Math.max(1, page), pages);
+    DRAFTS_PAGE = page;
+
+    var start  = (page - 1) * DRAFTS_PAGE_SIZE;
+    var slice  = DRAFTS_PAGED.slice(start, start + DRAFTS_PAGE_SIZE);
+
+    var tbody  = document.getElementById('draftsTableBody');
+    var count  = document.getElementById('draftsCount');
+    count.textContent = total
+      ? 'Showing ' + (start + 1) + '–' + Math.min(start + DRAFTS_PAGE_SIZE, total) + ' of ' + total + ' draft' + (total !== 1 ? 's' : '')
+      : '0 drafts';
+
+    tbody.innerHTML = slice.map(function(a, i) {
+      var serial = start + i + 1;
+      var cat    = a.category || '';
+      return '<tr>' +
+        '<td style="font-size:12px;font-weight:700;color:var(--text-muted);text-align:center;">' + serial + '</td>' +
+        '<td><img class="art-thumb" src="' + (a.image_url || a.thumb || '') + '" alt="" onerror="this.style.display=\'none\'"></td>' +
+        '<td class="art-title-cell"><div class="art-title-text">' + (a.title || '') + '</div>' +
+          '<span class="badge" style="background:rgba(243,156,18,.12);color:#a07010;font-size:10px;margin-top:3px;display:inline-block;">Draft</span>' +
+        '</td>' +
+        '<td>' + (catBadge[cat] || '<span class="badge">' + cat + '</span>') + '</td>' +
+        '<td style="font-size:12px;color:var(--text-muted);">' + (a.author || '—') + '</td>' +
+        '<td><span class="art-date">' + (a.pub_date || a.created_at || '') + '</span></td>' +
+        '<td><div class="tbl-actions">' +
+          '<button class="tbl-btn" onclick="openEditArticle(' + a.id + ',\'' + cat + '\')">Edit</button>' +
+          '<button class="tbl-btn" onclick="openPreviewArticle(' + a.id + ',\'' + cat + '\',\'draft\')">Preview</button>' +
+          '<button class="tbl-btn" style="color:#1a7a40;border-color:#1a7a40;" onclick="quickPublishFromDrafts(' + a.id + ',\'' + cat + '\')">Publish</button>' +
+          '<button class="tbl-btn danger" onclick="openDeleteArticleModal(' + a.id + ',\'' + cat + '\')">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join('') || '<tr><td colspan="7" style="text-align:center;padding:48px;color:var(--text-muted);font-size:13px;">🎉 No drafts — everything is published!</td></tr>';
+
+    // Pagination
+    var pgEl = document.getElementById('draftsPagination');
+    if (!pgEl) return;
+    if (pages <= 1) { pgEl.innerHTML = ''; return; }
+    var html = '<button class="pg-btn" onclick="renderDraftsPage(' + (page-1) + ')" ' + (page===1?'disabled':'') + '>‹</button>';
+    var shown = [];
+    for (var i = 1; i <= pages; i++) {
+      if (i===1 || i===pages || (i>=page-2 && i<=page+2)) shown.push(i);
+    }
+    var prev = 0;
+    shown.forEach(function(i){
+      if (prev && i-prev>1) html += '<button class="pg-btn" disabled style="border:none;cursor:default;">…</button>';
+      html += '<button class="pg-btn' + (i===page?' active':'') + '" onclick="renderDraftsPage(' + i + ')">' + i + '</button>';
+      prev = i;
+    });
+    html += '<button class="pg-btn" onclick="renderDraftsPage(' + (page+1) + ')" ' + (page===pages?'disabled':'') + '>›</button>';
+    pgEl.innerHTML = html;
+  }
+
+  /* Quick-publish from Drafts view — reloads drafts list after */
+  function quickPublishFromDrafts(id, cat) {
+    var FLASK = window.FLASK_BASE || 'http://127.0.0.1:5000';
+    var url = (cat === 'world')
+      ? FLASK + '/api/admin/world-news/' + id
+      : (cat === 'cyber')
+        ? FLASK + '/api/admin/cyber/' + id
+        : FLASK + '/api/admin/indian-defence/' + id;
+
+    fetch(url, { headers: getAdminHeaders() })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(a){
+        var payload = Object.assign({}, a, { status: 'published' });
+        if (cat === 'world') payload.is_trending = a.is_trending || a.is_hero || false;
+        // always preserve is_trending_now across quick-publish from drafts
+        payload.is_trending_now = a.is_trending_now || false;
+        return fetch(url, { method: 'PUT', headers: getAdminHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify(payload) });
+      })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(){
+        showToast('Article published!', 'success');
+        loadDrafts();
+        loadDashboard();
+      })
+      .catch(function(err){ showToast('Publish failed: ' + err.message, 'error'); });
+  }
+
+  function loadDashboard() {
+    var base = window.FLASK_BASE || 'http://127.0.0.1:5000';
+
+    // Show shimmer on stat values while loading
+    ['statTotal','statToday','statDrafts','statCats'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.textContent = '—'; el.classList.add('loading'); }
+    });
+    ['statWeek','statTodayLast','statCatList'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.textContent = 'Loading…'; el.classList.add('loading'); }
+    });
+
+    // Spin the refresh button if present
+    var refreshBtn = document.getElementById('dashRefreshBtn');
+    if (refreshBtn) refreshBtn.classList.add('spinning');
+
+    // Helper: fetch every page from an endpoint
+    function dashFetchAll(baseUrl) {
+      return fetch(baseUrl + '&page=1', { headers: getAdminHeaders() })
+        .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(first) {
+          var items     = first.items || first;
+          var total     = first.total     || items.length;
+          var page_size = first.page_size || 100;
+          var pages     = Math.ceil(total / page_size);
+          if (pages <= 1) return items;
+          var extra = [];
+          for (var p = 2; p <= pages; p++) {
+            (function(pn) {
+              extra.push(
+                fetch(baseUrl + '&page=' + pn, { headers: getAdminHeaders() })
+                  .then(function(r) { return r.ok ? r.json() : {items:[]}; })
+                  .then(function(d) { return d.items || []; })
+              );
+            })(p);
+          }
+          return Promise.all(extra).then(function(rest) {
+            return rest.reduce(function(acc, pg) { return acc.concat(pg); }, items);
+          });
+        });
+    }
+
+    // Fetch all three article sources — all pages — in parallel
+    Promise.all([
+      dashFetchAll(base + '/api/admin/indian-defence?'),
+      dashFetchAll(base + '/api/admin/cyber?'),
+      dashFetchAll(base + '/api/admin/world-news?')
+    ])
+      .then(function(results) {
+        var defenceArts = results[0];
+        var cyberArts   = results[1].map(function(a) { return Object.assign({}, a, { category: 'cyber' }); });
+        // world-news uses is_trending; normalise to is_hero and set category
+        var worldArts   = results[2].map(function(a) {
+          return Object.assign({}, a, { category: 'world', is_hero: a.is_trending });
+        });
+        var allArticles = defenceArts.concat(cyberArts, worldArts);
+
+        ['statTotal','statToday','statDrafts','statCats','statWeek','statTodayLast','statCatList'].forEach(function(id) {
+          var el = document.getElementById(id); if (el) el.classList.remove('loading');
+        });
+        if (refreshBtn) refreshBtn.classList.remove('spinning');
+        renderDashboardStats(allArticles);
+        renderDashboardRecentArticles(allArticles);
+        renderDashboardCategoryBreakdown(allArticles);
+        // Keep draft badge count fresh
+        var draftCount = allArticles.filter(function(a){ return a.status === 'draft'; }).length;
+        var badge = document.getElementById('draftsBadge');
+        if (badge) {
+          badge.textContent = draftCount;
+          badge.style.display = draftCount ? 'inline-block' : 'none';
+        }
+      })
+      .catch(function(err) {
+        console.warn('loadDashboard failed:', err);
+        ['statTotal','statToday','statDrafts','statCats','statWeek','statTodayLast','statCatList'].forEach(function(id) {
+          var el = document.getElementById(id); if (el) el.classList.remove('loading');
+        });
+        if (refreshBtn) refreshBtn.classList.remove('spinning');
+        document.getElementById('statTotal').textContent = '—';
+        document.getElementById('statWeek').textContent  = 'Server offline';
+        document.getElementById('dashRecentArticles').innerHTML =
+          '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--accent);font-size:13px;">⚠ Could not load data. Is Flask running?</td></tr>';
+        document.getElementById('dashCatBreakdown').innerHTML =
+          '<div style="padding:20px;font-size:13px;color:var(--accent);">⚠ Could not load data.</div>';
+      });
+  }
+
+  function renderDashboardStats(articles) {
+    var total     = articles.length;
+    var drafts    = articles.filter(function(a) { return a.status === 'draft'; }).length;
+
+    // Use local date for "today" comparison (avoids UTC offset issues)
+    var now       = new Date();
+    var todayStr  = now.getFullYear() + '-' +
+                    String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(now.getDate()).padStart(2, '0');
+
+    // Helper: get the best available timestamp for an article
+    function getTimestamp(a) {
+      // created_at is always ISO — prefer it; fall back to pub_date
+      return a.created_at || a.pub_date || '';
+    }
+
+    // "Published today" — compare the date portion of created_at (ISO) to local today
+    var todayArts = articles.filter(function(a) {
+      if (a.status !== 'published') return false;
+      var ts = getTimestamp(a);
+      if (!ts) return false;
+      // created_at is "2026-04-06T14:32:00" or similar — slice gives "2026-04-06"
+      // pub_date may be "April 6, 2026" — parse via Date() and reformat
+      var d = new Date(ts);
+      if (isNaN(d)) return false;
+      var ds = d.getFullYear() + '-' +
+               String(d.getMonth() + 1).padStart(2, '0') + '-' +
+               String(d.getDate()).padStart(2, '0');
+      return ds === todayStr;
+    });
+
+    // Articles published in last 7 days
+    var weekAgo  = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
+    var weekArts = articles.filter(function(a) {
+      if (a.status !== 'published') return false;
+      var d = new Date(getTimestamp(a));
+      return !isNaN(d) && d >= weekAgo;
+    }).length;
+
+    // Count unique active categories
+    var cats = Object.keys(CAT_CONFIG).filter(function(c) {
+      return articles.some(function(a) { return a.category === c; });
+    });
+
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statWeek').textContent  = '+' + weekArts + ' this week';
+    document.getElementById('statToday').textContent = todayArts.length;
+
+    // Last published today time
+    var todaySorted = todayArts.slice().sort(function(a, b) {
+      return new Date(getTimestamp(b)) - new Date(getTimestamp(a));
+    });
+    if (todaySorted.length > 0) {
+      var d = new Date(getTimestamp(todaySorted[0]));
+      var hh = d.getHours(), mm = d.getMinutes();
+      var ampm = hh >= 12 ? 'PM' : 'AM';
+      hh = hh % 12 || 12;
+      document.getElementById('statTodayLast').textContent =
+        'Last at ' + hh + ':' + (mm < 10 ? '0' + mm : mm) + ' ' + ampm;
+    } else {
+      document.getElementById('statTodayLast').textContent = 'None published today';
+    }
+
+    document.getElementById('statDrafts').textContent  = drafts;
+    document.getElementById('statCats').textContent    = cats.length;
+    document.getElementById('statCatList').textContent = cats.map(function(c) {
+      return CAT_CONFIG[c] ? CAT_CONFIG[c].label : c;
+    }).join(' · ');
+  }
+
+  function renderDashboardRecentArticles(articles) {
+    var tbody   = document.getElementById('dashRecentArticles');
+    var recent  = articles
+      .filter(function(a) { return a.status === 'published'; })
+      .sort(function(a, b) { return new Date(b.created_at || b.pub_date || 0) - new Date(a.created_at || a.pub_date || 0); })
+      .slice(0, 8);
+
+    if (!recent.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;">No published articles yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = recent.map(function(a) {
+      var cat = a.category || '';
+      return '<tr>' +
+        '<td><img class="art-thumb" src="' + (a.image_url || '') + '" alt="" onerror="this.style.display=\'none\'"></td>' +
+        '<td class="art-title-cell"><div class="art-title-text">' + (a.title || '') + '</div></td>' +
+        '<td>' + (catBadge[cat] || '<span class="badge">' + cat + '</span>') + '</td>' +
+        '<td><span class="art-date">' + (a.pub_date || '') + '</span></td>' +
+        '<td><div class="tbl-actions">' +
+          '<button class="tbl-btn" onclick="openEditArticle(' + a.id + ',\'' + (a.category||'') + '\')">Edit</button>' +
+          '<button class="tbl-btn" onclick="openPreviewArticle(' + a.id + ',\'' + (a.category||'') + '\',\'' + (a.status||'') + '\')" title="Preview article">Preview</button>' +
+          (a.status === 'draft' ? '<button class="tbl-btn" style="color:#1a7a40;border-color:#1a7a40;" onclick="quickPublish(' + a.id + ',\'' + (a.category||'') + '\')">Publish</button>' : '') +
+          '<button class="tbl-btn danger" onclick="openDeleteArticleModal(' + a.id + ',\'' + (a.category||'') + '\')">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderDashboardCategoryBreakdown(articles) {
+    var container = document.getElementById('dashCatBreakdown');
+    var counts = {};
+    articles.forEach(function(a) {
+      if (a.status === 'published' && a.category) {
+        counts[a.category] = (counts[a.category] || 0) + 1;
+      }
+    });
+
+    var max = Math.max.apply(null, Object.values(counts).concat([1]));
+    var order = ['army', 'navy', 'airforce', 'cyber', 'world', 'drdo'];
+    var html = '';
+
+    order.forEach(function(cat) {
+      var n = counts[cat] || 0;
+      if (!n) return;
+      var cfg   = CAT_CONFIG[cat] || { label: cat, color: '#999' };
+      var pct   = Math.round((n / max) * 100);
+      html += '<div class="cat-row">' +
+        '<span class="cat-label">' + cfg.label + '</span>' +
+        '<div class="cat-bar-wrap"><div class="cat-bar" style="width:' + pct + '%;background:' + cfg.color + ';"></div></div>' +
+        '<span class="cat-count">' + n + '</span>' +
+      '</div>';
+    });
+
+    container.innerHTML = html || '<div style="padding:20px;font-size:13px;color:var(--text-muted);">No published articles yet.</div>';
+  }
+
+
+  /* Hover overlay on avatar in modal */
+  document.getElementById('voiceAvatarPreview').addEventListener('mouseenter', function() {
+    this.querySelector('.avatar-hover-overlay').style.opacity = '1';
+  });
+  document.getElementById('voiceAvatarPreview').addEventListener('mouseleave', function() {
+    this.querySelector('.avatar-hover-overlay').style.opacity = '0';
+  });
+
+  document.getElementById('voiceModal').addEventListener('click', function(e) {
+    if (e.target === this) closeVoiceModal();
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     ADMIN PROFILE IMAGE
+  ══════════════════════════════════════════════════════════ */
+
+  var PROFILE_IMG_DATA = '';
+
+  function openProfileModal() {
+    PROFILE_IMG_DATA = localStorage.getItem('hf_admin_profile_img') || '';
+    var urlInput = document.getElementById('profileImgUrl');
+    urlInput.value = (PROFILE_IMG_DATA && PROFILE_IMG_DATA.startsWith('http')) ? PROFILE_IMG_DATA : '';
+    renderProfilePreview(PROFILE_IMG_DATA);
+    document.getElementById('profileModal').style.display = 'flex';
+  }
+
+  function closeProfileModal() {
+    document.getElementById('profileModal').style.display = 'none';
+  }
+
+  function renderProfilePreview(img) {
+    var initial = document.getElementById('profileAvatarInitial');
+    var imgEl   = document.getElementById('profileAvatarFullImg');
+    if (img) {
+      imgEl.src = img; imgEl.style.display = 'block'; initial.style.display = 'none';
+    } else {
+      imgEl.style.display = 'none'; imgEl.src = ''; initial.style.display = '';
+    }
+  }
+
+  function onProfileImgUrlChange(url) {
+    PROFILE_IMG_DATA = (url && url.startsWith('http')) ? url : '';
+    renderProfilePreview(PROFILE_IMG_DATA);
+  }
+
+  function onProfileImgFileSelect(e) {
+    var file = e.target.files[0]; if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      PROFILE_IMG_DATA = ev.target.result;
+      renderProfilePreview(PROFILE_IMG_DATA);
+      document.getElementById('profileImgUrl').value = '';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveProfileImg() {
+    if (PROFILE_IMG_DATA) {
+      localStorage.setItem('hf_admin_profile_img', PROFILE_IMG_DATA);
+    } else {
+      localStorage.removeItem('hf_admin_profile_img');
+    }
+    applyProfileImg(PROFILE_IMG_DATA);
+    closeProfileModal();
+    showToast('Profile image updated.');
+  }
+
+  function applyProfileImg(img) {
+    var initial = document.getElementById('topbarAvatarInitial');
+    var imgEl   = document.getElementById('topbarAvatarImg');
+    if (img) {
+      imgEl.src = img; imgEl.style.display = 'block'; initial.style.display = 'none';
+    } else {
+      imgEl.style.display = 'none'; imgEl.src = ''; initial.style.display = '';
+    }
+  }
+
+  /* Hover overlay on profile avatar preview */
+  document.getElementById('profileModal').querySelector('[onclick="document.getElementById(\'profileImgFile\').click()"]').addEventListener('mouseenter', function() {
+    this.querySelector('.avatar-hover-overlay').style.opacity = '1';
+  });
+  document.getElementById('profileModal').querySelector('[onclick="document.getElementById(\'profileImgFile\').click()"]').addEventListener('mouseleave', function() {
+    this.querySelector('.avatar-hover-overlay').style.opacity = '0';
+  });
+
+  document.getElementById('profileModal').addEventListener('click', function(e) {
+    if (e.target === this) closeProfileModal();
+  });
+
+  /* On load — restore saved profile image */
+  (function() {
+    var saved = localStorage.getItem('hf_admin_profile_img');
+    if (saved) applyProfileImg(saved);
+  })();
+
+  /* ═══════════════════════════════════════════════════════════
+     CONTACT SUBMISSIONS
+  ═══════════════════════════════════════════════════════════ */
+
+  var _contactReplyTarget = null; // { id, email, subject }
+
+  function loadContactSubmissions() {
+    var status = document.getElementById('contactStatusFilter').value;
+    var q      = (document.getElementById('contactSearch').value || '').trim();
+    var params = new URLSearchParams();
+    if (status) params.set('status', status);
+    if (q)      params.set('q', q);
+
+    var list    = document.getElementById('contactList');
+    var empty   = document.getElementById('contactEmpty');
+    var loading = document.getElementById('contactLoading');
+    list.innerHTML = '';
+    empty.style.display   = 'none';
+    loading.style.display = 'block';
+
+    fetch('/api/admin/contact?' + params.toString(), { headers: getAdminHeaders() })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var rows = data.items || data;
+        loading.style.display = 'none';
+        if (!rows.length) { empty.style.display = 'block'; return; }
+
+        var unread = rows.filter(function(r) { return !r.is_read; }).length;
+        _updateContactBadge(unread);
+
+        rows.forEach(function(sub) {
+          list.appendChild(_buildContactCard(sub));
+        });
+      })
+      .catch(function(e) {
+        loading.style.display = 'none';
+        list.innerHTML = '<div style="color:var(--accent);padding:20px">Failed to load submissions: ' + e + '</div>';
+      });
+  }
+
+  function _updateContactBadge(count) {
+    var badge = document.getElementById('contactUnreadBadge');
+    if (!badge) return;
+    if (count > 0) {
+      badge.textContent    = count;
+      badge.style.display  = 'inline-block';
+    } else {
+      badge.style.display  = 'none';
+    }
+  }
+
+  function _buildContactCard(sub) {
+    var card = document.createElement('div');
+    card.id  = 'contact-card-' + sub.id;
+    card.style.cssText = [
+      'background:var(--surface)',
+      'border:1px solid var(--border)',
+      'border-radius:12px',
+      'padding:20px 22px',
+      'transition:box-shadow .15s',
+      sub.is_read ? 'opacity:.85' : 'border-left:3px solid var(--accent)',
+    ].join(';');
+
+    var date = sub.created_at
+      ? new Date(sub.created_at).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })
+      : '';
+
+    card.innerHTML = [
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">',
+        '<div>',
+          '<span style="font-weight:700;font-size:15px;color:var(--text);">' + _esc(sub.name) + '</span>',
+          sub.organisation
+            ? ' <span style="font-size:12px;color:var(--text-muted);margin-left:6px;">(' + _esc(sub.organisation) + ')</span>'
+            : '',
+          '<br>',
+          '<a href="mailto:' + _esc(sub.email) + '" style="font-size:13px;color:var(--accent);text-decoration:none;">' + _esc(sub.email) + '</a>',
+        '</div>',
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">',
+          '<span style="font-size:11px;color:var(--text-muted);">' + date + '</span>',
+          sub.is_read
+            ? '<span style="font-size:11px;background:rgba(0,0,0,.06);color:var(--text-muted);padding:2px 8px;border-radius:20px;">Read</span>'
+            : '<span style="font-size:11px;background:rgba(192,57,43,.12);color:var(--accent);padding:2px 8px;border-radius:20px;font-weight:600;">Unread</span>',
+        '</div>',
+      '</div>',
+
+      '<div style="margin:10px 0 4px;font-weight:600;font-size:13px;color:var(--text-muted);">',
+        'Subject: <span style="color:var(--text);">' + _esc(sub.subject || 'General Enquiry') + '</span>',
+      '</div>',
+
+      '<div style="font-size:14px;color:var(--text);line-height:1.6;background:var(--bg);border-radius:8px;padding:12px 14px;margin-top:8px;white-space:pre-wrap;word-break:break-word;">' + _esc(sub.message) + '</div>',
+
+      '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">',
+        '<button onclick="contactToggleRead(' + sub.id + ',' + (sub.is_read ? 'false' : 'true') + ')" ',
+          'style="padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;cursor:pointer;">',
+          sub.is_read ? '✉ Mark Unread' : '✓ Mark as Read',
+        '</button>',
+        '<button onclick="contactOpenReply(' + sub.id + ',\'' + _esc(sub.email).replace(/'/g,"\\'") + '\',\'' + _esc(sub.subject || 'General Enquiry').replace(/'/g,"\\'") + '\')" ',
+          'style="padding:6px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:12px;cursor:pointer;">',
+          '↩ Reply',
+        '</button>',
+        '<button onclick="contactDelete(' + sub.id + ')" ',
+          'style="padding:6px 14px;border-radius:8px;border:1px solid #e74c3c;background:transparent;color:#e74c3c;font-size:12px;cursor:pointer;">',
+          '✕ Delete',
+        '</button>',
+      '</div>',
+    ].join('');
+
+    return card;
+  }
+
+  function _esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function contactToggleRead(id, markRead) {
+    fetch('/api/admin/contact/' + id + '/read', {
+      method: 'PATCH',
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ is_read: markRead }),
+    })
+    .then(function(r) { return r.json(); })
+    .then(function() { loadContactSubmissions(); })
+    .catch(function(e) { alert('Error: ' + e); });
+  }
+
+  function contactDelete(id) {
+    if (!confirm('Delete this submission? This cannot be undone.')) return;
+    fetch('/api/admin/contact/' + id, { method: 'DELETE', headers: getAdminHeaders() })
+      .then(function(r) { return r.json(); })
+      .then(function() {
+        var card = document.getElementById('contact-card-' + id);
+        if (card) card.remove();
+        // refresh badge
+        var remaining = document.querySelectorAll('[id^="contact-card-"]').length;
+        if (!remaining) {
+          document.getElementById('contactEmpty').style.display = 'block';
+          _updateContactBadge(0);
+        }
+      })
+      .catch(function(e) { alert('Error: ' + e); });
+  }
+
+  function contactOpenReply(id, email, subject) {
+    _contactReplyTarget = { id: id, email: email, subject: subject };
+    document.getElementById('contactReplyTo').value      = email;
+    document.getElementById('contactReplySubject').value = 'Re: ' + subject;
+    document.getElementById('contactReplyBody').value    = '';
+    document.getElementById('contactReplyError').textContent = '';
+    document.getElementById('contactReplyModal').style.display = 'flex';
+    document.getElementById('contactReplyBody').focus();
+  }
+
+  function contactCloseReplyModal() {
+    document.getElementById('contactReplyModal').style.display = 'none';
+    _contactReplyTarget = null;
+  }
+
+  function contactSendReply() {
+    if (!_contactReplyTarget) return;
+    var subject = document.getElementById('contactReplySubject').value.trim();
+    var body    = document.getElementById('contactReplyBody').value.trim();
+    var errEl   = document.getElementById('contactReplyError');
+    if (!body) { errEl.textContent = 'Message cannot be empty.'; return; }
+
+    var btn = document.getElementById('contactReplySendBtn');
+    btn.disabled    = true;
+    btn.textContent = 'Sending…';
+    errEl.textContent = '';
+
+    fetch('/api/admin/contact/reply', {
+      method: 'POST',
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        to:             _contactReplyTarget.email,
+        subject:        subject,
+        message:        body,
+        submission_id:  _contactReplyTarget.id,
+      }),
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      btn.disabled = false; btn.textContent = 'Send Reply';
+      if (data.error) { errEl.textContent = data.error; return; }
+      contactCloseReplyModal();
+      loadContactSubmissions();
+    })
+    .catch(function(e) {
+      errEl.textContent = 'Network error: ' + e;
+      btn.disabled = false;
+      btn.textContent = 'Send Reply';
+    });
+  }
+
+  /* Preload unread count into sidebar badge on dashboard load */
+  var _origLoadDashboard = typeof loadDashboard === 'function' ? loadDashboard : null;
+  function _refreshContactBadge() {
+    fetch('/api/admin/contact?status=unread', { headers: getAdminHeaders() })
+      .then(function(r) { return r.json(); })
+      .then(function(data) { _updateContactBadge((data.items || data).length); })
+      .catch(function() {});
+  }
+  // Kick off badge fetch once the shell is shown
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      if (sessionStorage.getItem('hf_admin_auth') === '1') _refreshContactBadge();
+    }, 500);
+  });
+
+</script>
+  <!-- ════════════ CONTACT REPLY MODAL ════════════ -->
+  <div id="contactReplyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;">
+    <div style="background:var(--surface);border-radius:14px;padding:28px 28px 22px;width:94%;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.25);">
+      <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:18px;">Reply to Submission</div>
+
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px;">To</label>
+        <input id="contactReplyTo" type="email" readonly style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:13px;box-sizing:border-box;">
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px;">Subject</label>
+        <input id="contactReplySubject" type="text" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:13px;box-sizing:border-box;">
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px;">Message <span style="color:var(--accent)">*</span></label>
+        <textarea id="contactReplyBody" rows="7" placeholder="Write your reply…" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:13px;resize:vertical;box-sizing:border-box;"></textarea>
+      </div>
+
+      <div id="contactReplyError" style="color:#e74c3c;font-size:12px;min-height:16px;margin-bottom:8px;"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button onclick="contactCloseReplyModal()" style="padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px;cursor:pointer;">Cancel</button>
+        <button id="contactReplySendBtn" onclick="contactSendReply()" style="padding:8px 22px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Send Reply</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

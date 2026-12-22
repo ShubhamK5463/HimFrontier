@@ -1,0 +1,101 @@
+<header class="site-header">
+
+  <!-- Layer 1: Black top bar (logo + social + motto) -->
+  <div class="navbar-l1">
+    <div class="container nav-l1-inner">
+      <a class="brand-logo" href="/">
+        <!-- Replace src with your actual logo path -->
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="HimFrontier" class="logo-img">
+      </a>
+      <nav class="l1-nav">
+        <span class="l1-motto dancing-script-motto">Dharmo Rakshati Rakshitah</span>
+      </nav>
+      <div class="l1-social">
+        <a href="https://x.com/himfrontier" aria-label="X / Twitter" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://youtube.com/@himfrontier?si=0riCdVL-ww5Axll4" aria-label="YouTube" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/share/1JE6czoxCS/" aria-label="Facebook" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/himfrontier/" aria-label="Instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layer 2: White bar (hamburger + clock + brand + search) -->
+  <div class="navbar-l2">
+    <div class="container nav-l2-inner">
+      <!-- Hamburger lives here for mobile; hidden on desktop via CSS -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="l2-datetime">
+        <span id="clock">00:00:00</span>
+        <span class="sep">|</span>
+        <span id="day-date"></span>
+      </div>
+      <a class="brand brand-dark spline-sans-brand" href="/">HimFrontier</a>
+      <div class="l2-right">
+        <span class="lang-tag">English</span>
+        <form class="search-form" action="/search" method="get" role="search">
+          <input type="search" name="q" placeholder="Search news…"
+                 autocomplete="off" id="search-input">
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M17 11A6 6 0 111 11a6 6 0 0116 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <ul class="search-suggestions" id="suggestions"></ul>
+        </form>
+        <!-- Mobile search icon (only visible on mobile) -->
+        <button class="mobile-search-btn" id="mobile-search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 21l-4.35-4.35M17 11A6 6 0 111 11a6 6 0 0116 0z" stroke="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile search bar: appears as new line below navbar-l2 -->
+  <div class="mobile-search-bar" id="mobile-search-overlay">
+    <input type="search" placeholder="Search news…" autocomplete="off" id="mobile-search-input">
+    <button class="mobile-search-close" id="mobile-search-close" aria-label="Close search">✕</button>
+  </div>
+
+  <!-- Layer 3: Category nav bar -->
+  <div class="navbar-l3">
+    <div class="container nav-l3-inner">
+      <nav class="l3-nav" id="l3-nav">
+        <a href="/">Home</a>
+        <div class="dropdown">
+          <a href="/category/indian-defence" class="dropdown-trigger">
+            Indian Defence <span class="caret">▾</span>
+          </a>
+          <div class="dropdown-menu">
+            <a href="/category/indian-defence#filter=Indian Army">Indian Army</a>
+            <a href="/category/indian-defence#filter=Indian Air Force">Indian Airforce</a>
+            <a href="/category/indian-defence#filter=Indian Navy">Indian Navy</a>
+            <a href="/category/indian-defence#filter=DRDO">DRDO</a>
+          </div>
+        </div>
+        <a href="/category/world" {% if request.path == '/category/world' or request.path == '/world' %}class="active"{% endif %}>World</a>
+        <a href="/category/cyber">Cyber</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Layer 4: Ticker / Breaking news bar -->
+  <div class="navbar-l4">
+    <div class="container nav-l4-inner">
+      <div class="ticker-label">BREAKING NEWS</div>
+      <div class="ticker-wrap" id="ticker-wrap" style="visibility:hidden">
+        <div class="ticker-text" id="ticker-text">
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>

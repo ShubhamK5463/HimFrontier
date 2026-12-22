@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HimFrontier — Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d0d;
+      font-family: 'Spline Sans', sans-serif;
+      color: #e8e8e8;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .logo span {
+      font-size: 0.78rem;
+      color: #666;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: #999;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.03em;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 7px;
+      color: #e8e8e8;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 1.1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #555; }
+
+    button {
+      width: 100%;
+      padding: 0.72rem;
+      background: #e8e8e8;
+      color: #0d0d0d;
+      border: none;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, opacity 0.2s;
+      margin-top: 0.4rem;
+    }
+
+    button:hover { background: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .error {
+      display: none;
+      background: #2a1010;
+      border: 1px solid #5a2020;
+      color: #f08080;
+      border-radius: 7px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <h1>HimFrontier</h1>
+      <span>Admin Panel</span>
+    </div>
+
+    <div class="error" id="err"></div>
+
+    <label for="username">Username</label>
+    <input type="text" id="username" autocomplete="username" autofocus>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password">
+
+    <button id="btn" onclick="login()">Sign in</button>
+  </div>
+
+  <script>
+    // Allow Enter key to submit
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') login();
+    });
+
+    async function login() {
+      const btn      = document.getElementById('btn');
+      const err      = document.getElementById('err');
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      err.style.display = 'none';
+
+      if (!username || !password) {
+        showError('Please enter your username and password.');
+        return;
+      }
+
+      btn.disabled    = true;
+      btn.textContent = 'Signing in…';
+
+      try {
+        const resp = await fetch('/api/admin/login', {
+          method:      'POST',
+          credentials: 'include',          // ensures the Set-Cookie is stored
+          headers:     { 'Content-Type': 'application/json' },
+          body:        JSON.stringify({ username, password }),
+        });
+
+        const data = await resp.json();
+
+        if (resp.ok) {
+          // Cookie is now set — navigate to admin panel
+          window.location.href = '/admin';
+        } else {
+          showError(data.error || 'Login failed. Please try again.');
+        }
+      } catch (e) {
+        showError('Network error — is the server running?');
+      } finally {
+        btn.disabled    = false;
+        btn.textContent = 'Sign in';
+      }
+    }
+
+    function showError(msg) {
+      const err       = document.getElementById('err');
+      err.textContent = msg;
+      err.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

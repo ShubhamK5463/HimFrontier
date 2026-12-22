@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Indian Defence — HimFrontier{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/indian_defence.css') }}">
+{% endblock %}
+
+{% block content %}
+  {% include "partials/indian_defence_body.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{{ url_for('static', filename='js/indian_defence.js') }}"></script>
+{% endblock %}

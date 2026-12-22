@@ -1,0 +1,172 @@
+/* ══════════════════════════════════════════════════
+   TERMS OF USE PAGE — terms_of_use.css
+   Extends privacy_policy.css patterns.
+   Theme:
+     --primary: #121212  --accent: #C0392B  --accent-2: #E67E22
+     --bg: #F5F5F5  --text: #1a1a1a  --border: #e0e0e0
+   All pp-* classes are inherited from privacy_policy.css
+   which is loaded globally via main.css or separately.
+   This file adds Terms-specific components only.
+   ══════════════════════════════════════════════════ */
+
+/* ── Acceptance grid ────────────────────────────── */
+.tou-acceptance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.tou-acceptance-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.tou-acceptance-item:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: #ccc;
+}
+.tou-acceptance-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tou-acceptance-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.tou-icon-red    { background: rgba(192,57,43,.1); }
+.tou-icon-red svg { fill: var(--accent); }
+.tou-icon-orange { background: rgba(230,126,34,.12); }
+.tou-icon-orange svg { fill: var(--accent-2); }
+.tou-icon-dark   { background: rgba(18,18,18,.07); }
+.tou-icon-dark svg { fill: var(--primary); }
+.tou-acceptance-item h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.tou-acceptance-item p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Prohibited conduct table ───────────────────── */
+.tou-prohibit-table {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 20px 0;
+}
+.tou-prohibit-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+  transition: background var(--transition);
+}
+.tou-prohibit-row:last-child { border-bottom: none; }
+.tou-prohibit-row:hover { background: var(--bg); }
+.tou-prohibit-header {
+  background: var(--primary);
+  color: rgba(255,255,255,.6);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  padding: 10px 18px;
+}
+.tou-prohibit-header:hover { background: var(--primary); }
+
+.pp-badge-red {
+  background: rgba(192,57,43,.12);
+  color: var(--accent);
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+/* ── Disclaimer cards ───────────────────────────── */
+.tou-disclaimer-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+.tou-disclaimer-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: rgba(192,57,43,.04);
+  border: 1px solid rgba(192,57,43,.15);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  transition: box-shadow var(--transition);
+}
+.tou-disclaimer-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+.tou-disclaimer-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: rgba(192,57,43,.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.tou-disclaimer-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--accent);
+}
+.tou-disclaimer-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+.tou-disclaimer-card p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .tou-acceptance-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .tou-acceptance-grid { grid-template-columns: 1fr; }
+  .tou-prohibit-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

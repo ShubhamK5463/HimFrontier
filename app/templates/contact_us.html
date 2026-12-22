@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us — HimFrontier{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contact_us.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  <!-- ══════════ PAGE HERO ══════════ -->
+  <div class="cu-hero">
+    <div class="cu-hero-bg-lines"></div>
+    <div class="container cu-hero-inner">
+      <div class="cu-hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </div>
+      <div class="cu-hero-text">
+        <div class="cu-hero-eyebrow">Reach Out · Collaborate · Connect</div>
+        <h1 class="cu-hero-title">Contact Us</h1>
+        <p class="cu-hero-sub">Questions, tips, corrections or partnerships — we read every message.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="cu-breadcrumb-bar">
+    <div class="container">
+      <nav class="cu-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="cu-breadcrumb-sep">›</span>
+        <span>Contact Us</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ══════════ MAIN CONTENT ══════════ -->
+  <main class="cu-page">
+    <div class="container cu-layout">
+
+      <!-- ── LEFT: Contact form ── -->
+      <section class="cu-form-section">
+        <div class="cu-form-card">
+
+          <div class="cu-form-header">
+            <h2 class="cu-form-title">Send Us a Message</h2>
+            <p class="cu-form-subtitle">We'll get back to you within 24–48 hours on business days.</p>
+          </div>
+
+          <!-- Subject tabs -->
+          <div class="cu-subject-tabs" id="subject-tabs">
+            <button class="cu-tab active" data-value="General Enquiry">General Enquiry</button>
+            <button class="cu-tab" data-value="News Tip">News Tip</button>
+            <button class="cu-tab" data-value="Correction">Correction</button>
+            <button class="cu-tab" data-value="Partnership">Partnership</button>
+          </div>
+          <input type="hidden" id="subject-hidden" value="General Enquiry">
+
+          <form class="cu-form" id="contact-form" novalidate>
+
+            <div class="cu-form-row">
+              <div class="cu-field">
+                <label class="cu-label" for="cu-name">Full Name <span class="cu-required">*</span></label>
+                <input class="cu-input" type="text" id="cu-name" name="name" placeholder="e.g. Arjun Mehta" autocomplete="name" required>
+                <span class="cu-field-err" id="err-name"></span>
+              </div>
+              <div class="cu-field">
+                <label class="cu-label" for="cu-email">Email Address <span class="cu-required">*</span></label>
+                <input class="cu-input" type="email" id="cu-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <span class="cu-field-err" id="err-email"></span>
+              </div>
+            </div>
+
+            <div class="cu-field">
+              <label class="cu-label" for="cu-org">Organisation / Affiliation <span class="cu-optional">(optional)</span></label>
+              <input class="cu-input" type="text" id="cu-org" name="organisation" placeholder="e.g. Defence Research Institute">
+            </div>
+
+            <div class="cu-field">
+              <label class="cu-label" for="cu-message">Your Message <span class="cu-required">*</span></label>
+              <textarea class="cu-textarea" id="cu-message" name="message" rows="6" placeholder="Describe your enquiry in detail…" required></textarea>
+              <div class="cu-char-counter"><span id="cu-char-count">0</span> / 1000</div>
+              <span class="cu-field-err" id="err-message"></span>
+            </div>
+
+            <div class="cu-field cu-privacy-check">
+              <label class="cu-checkbox-label">
+                <input type="checkbox" id="cu-privacy" name="privacy" required>
+                <span class="cu-checkmark"></span>
+                <span class="cu-check-text">I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a> and consent to HimFrontier processing my data to respond to this enquiry.</span>
+              </label>
+              <span class="cu-field-err" id="err-privacy"></span>
+            </div>
+
+            <button class="cu-submit-btn" type="submit" id="cu-submit">
+              <span class="cu-btn-text">Send Message</span>
+              <svg class="cu-btn-arrow" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+
+          </form>
+
+          <!-- Success state (hidden by default) -->
+          <div class="cu-success" id="cu-success" hidden>
+            <div class="cu-success-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. Our team will review your message and respond within 24–48 hours.</p>
+            <button class="cu-reset-btn" id="cu-reset">Send Another Message</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── RIGHT: Info sidebar ── -->
+      <aside class="cu-info-sidebar">
+
+        <!-- Quick contact cards -->
+        <div class="cu-info-card">
+          <h3 class="cu-info-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Our Office
+          </h3>
+          <div class="cu-contact-row">
+            <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            <div>
+              <strong>Head Office</strong>
+              New Delhi, India
+            </div>
+          </div>
+          <div class="cu-contact-row">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <div>
+              <strong>Editorial</strong>
+              <a href="mailto:editorial@himfrontier.com" class="cu-link">editorial@himfrontier.com</a>
+            </div>
+          </div>
+          <div class="cu-contact-row">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <div>
+              <strong>Partnerships &amp; Advertising</strong>
+              <a href="mailto:partners@himfrontier.com" class="cu-link">partners@himfrontier.com</a>
+            </div>
+          </div>
+          <div class="cu-contact-row">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            <div>
+              <strong>Response Time</strong>
+              24–48 hours (business days)
+            </div>
+          </div>
+        </div>
+
+        <!-- Follow us -->
+        <div class="cu-info-card cu-social-card">
+          <h3 class="cu-info-title">
+            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+            Follow Our Coverage
+          </h3>
+          <div class="cu-social-links">
+            <a href="https://x.com/himfrontier" class="cu-social-item" target="_blank" rel="noopener" aria-label="Twitter / X">
+              <span class="cu-social-icon cu-social-x">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.727-8.836L2.004 2.25h6.662l4.26 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg>
+              </span>
+              <div>
+                <strong>X / Twitter</strong>
+                <span>@himfrontier</span>
+              </div>
+            </a>
+            <a href="https://youtube.com/@himfrontier" class="cu-social-item" target="_blank" rel="noopener" aria-label="YouTube">
+              <span class="cu-social-icon cu-social-yt">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </span>
+              <div>
+                <strong>YouTube</strong>
+                <span>@himfrontier</span>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/himfrontier/" class="cu-social-item" target="_blank" rel="noopener" aria-label="Instagram">
+              <span class="cu-social-icon cu-social-ig">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+              </span>
+              <div>
+                <strong>Instagram</strong>
+                <span>@himfrontier</span>
+              </div>
+            </a>
+            <a href="https://www.facebook.com/share/1JE6czoxCS/" class="cu-social-item" target="_blank" rel="noopener" aria-label="Facebook">
+              <span class="cu-social-icon cu-social-fb">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.513c-1.491 0-1.956.931-1.956 1.886v2.269h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+              </span>
+              <div>
+                <strong>Facebook</strong>
+                <span>HimFrontier</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- News tip callout -->
+        <div class="cu-tip-callout">
+          <div class="cu-tip-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <div class="cu-tip-body">
+            <strong>Got a defence or security tip?</strong>
+            <p>We protect source confidentiality. Select "News Tip" in the form and share what you know — your identity stays with us.</p>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{{ url_for('static', filename='js/contact_us.js') }}"></script>
+{% endblock %}

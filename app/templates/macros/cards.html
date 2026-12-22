@@ -1,0 +1,108 @@
+{# ══════════════════════════════════════════════════════════════
+   macros/cards.html
+   Reusable Jinja2 macros for article cards across all sections.
+
+   Usage:
+     {% from "macros/cards.html" import hero_card, grid_card,
+              list_card, video_card %}
+   ══════════════════════════════════════════════════════════════ #}
+
+
+{# ── Hero Card (large, overlay style) ───────────────────────── #}
+{% macro hero_card(article, extra_class="") %}
+<div class="news-card-hero {{ extra_class }}"
+     onclick="window.location='/article/{{ article.id }}'">
+  <img src="{{ article.image_url or '' }}"
+       alt="{{ article.title }}"
+       loading="lazy">
+  <div class="card-overlay"></div>
+  <div class="card-body">
+    <span class="card-badge">{{ article.category }}</span>
+    <div class="card-title">{{ article.title }}</div>
+    <div class="card-meta">
+      <span>{{ article.author }}</span>
+      <span class="sep">·</span>
+      <span>{{ article.pub_date }}</span>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+
+{# ── Grid Card (compact thumbnail + text) ───────────────────── #}
+{% macro grid_card(article, extra_class="") %}
+<a class="news-card-sm {{ extra_class }}" href="/article/{{ article.id }}">
+  <div class="card-sm-img-wrap">
+    <img src="{{ article.image_url or '' }}"
+         alt="{{ article.title }}"
+         loading="lazy">
+  </div>
+  <div class="card-sm-body">
+    <span class="card-badge">{{ article.tag or article.category }}</span>
+    <div class="card-sm-title">{{ article.title }}</div>
+    <div class="card-meta">
+      <span>{{ article.author }}</span>
+      <span class="sep">·</span>
+      <span>{{ article.pub_date }}</span>
+    </div>
+  </div>
+</a>
+{% endmacro %}
+
+
+{# ── List Card (horizontal, text-heavy) ─────────────────────── #}
+{% macro list_card(article, show_summary=True, extra_class="") %}
+<a class="news-list-card {{ extra_class }}" href="/article/{{ article.id }}">
+  {% if article.image_url %}
+  <div class="list-card-img-wrap">
+    <img src="{{ article.image_url }}"
+         alt="{{ article.title }}"
+         loading="lazy">
+  </div>
+  {% endif %}
+  <div class="list-card-body">
+    <div class="list-card-meta">
+      <span class="card-badge">{{ article.tag or article.category }}</span>
+      <span class="list-card-date">{{ article.pub_date }}</span>
+    </div>
+    <h3 class="list-card-title">{{ article.title }}</h3>
+    {% if show_summary and article.summary %}
+    <p class="list-card-summary">{{ article.summary }}</p>
+    {% endif %}
+    <span class="list-card-author">{{ article.author }}</span>
+  </div>
+</a>
+{% endmacro %}
+
+
+{# ── Video Card ──────────────────────────────────────────────── #}
+{% macro video_card(video, extra_class="") %}
+<div class="video-card {{ extra_class }}"
+     data-video-id="{{ video.video_id }}"
+     onclick="playVideo('{{ video.video_id }}', this)">
+  <div class="video-thumb-wrap">
+    <img src="https://img.youtube.com/vi/{{ video.video_id }}/mqdefault.jpg"
+         alt="{{ video.title }}"
+         loading="lazy">
+    <span class="play-btn" aria-hidden="true">&#9654;</span>
+  </div>
+  <div class="video-card-body">
+    <div class="video-card-title">{{ video.title }}</div>
+    {% if video.published_at %}
+    <div class="video-card-date">{{ video.published_at }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+
+{# ── Section Heading ─────────────────────────────────────────── #}
+{% macro section_heading(title, subtitle="") %}
+<div class="section-heading-wrap">
+  <span class="section-heading-bar"></span>
+  <h2 class="section-heading">{{ title }}</h2>
+</div>
+{% if subtitle %}
+<p class="section-subtitle">{{ subtitle }}</p>
+{% endif %}
+{% endmacro %}

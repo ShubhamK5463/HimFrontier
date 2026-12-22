@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — HimFrontier{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/privacy_policy.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  <!-- ══════════ PAGE HERO ══════════ -->
+  <div class="pp-hero">
+    <div class="container pp-hero-inner">
+      <div class="pp-hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+        </svg>
+      </div>
+      <div class="pp-hero-text">
+        <div class="pp-hero-eyebrow">Legal · Transparency · Trust</div>
+        <h1 class="pp-hero-title">Privacy Policy</h1>
+        <p class="pp-hero-sub">How HimFrontier collects, uses, and protects your information</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="pp-breadcrumb-bar">
+    <div class="container">
+      <nav class="pp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="pp-breadcrumb-sep">›</span>
+        <span>Privacy Policy</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ══════════ MAIN CONTENT ══════════ -->
+  <main class="pp-page">
+    <div class="container pp-layout">
+
+      <!-- Sidebar TOC -->
+      <aside class="pp-toc-aside" aria-label="Table of contents">
+        <div class="pp-toc-card">
+          <div class="pp-toc-header">
+            <svg viewBox="0 0 24 24"><path d="M3 9h14V7H3v2zm0 4h14v-2H3v2zm0 4h7v-2H3v2zm16 0l-5-5 1.41-1.41L19 14.17l3.59-3.58L24 12l-5 5z"/></svg>
+            Contents
+          </div>
+          <ul class="pp-toc-list">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#information-we-collect">Information We Collect</a></li>
+            <li><a href="#how-we-use">How We Use Your Information</a></li>
+            <li><a href="#cookies">Cookies &amp; Tracking</a></li>
+            <li><a href="#sharing">Sharing Your Information</a></li>
+            <li><a href="#data-security">Data Security</a></li>
+            <li><a href="#your-rights">Your Rights</a></li>
+            <li><a href="#third-party">Third-Party Links</a></li>
+            <li><a href="#children">Children's Privacy</a></li>
+            <li><a href="#changes">Changes to This Policy</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+          <div class="pp-toc-meta">
+            <span class="pp-toc-badge">Effective: 1 January 2026</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main article body -->
+      <article class="pp-article" id="pp-article">
+
+        <!-- Intro callout -->
+        <div class="pp-intro-callout">
+          <svg class="pp-callout-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <p>At <strong>HimFrontier</strong>, your privacy is fundamental. This policy explains exactly what data we collect, why we collect it, and how you remain in control. We are committed to handling your information transparently and responsibly.</p>
+        </div>
+
+        <!-- ── 1. Overview ── -->
+        <section class="pp-section" id="overview">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">01</span>
+            Overview
+          </h2>
+          <p>HimFrontier ("HimFrontier", "we", "us", or "our") operates the website <strong>himfrontier.com</strong> and any associated services (collectively, the "Service"). This Privacy Policy governs how we collect, process, store, and share personal data of visitors and subscribers ("you" or "your") who access our Service.</p>
+          <p>By using HimFrontier, you agree to the collection and use of information in accordance with this policy. If you do not agree, please discontinue use of our Service.</p>
+          <div class="pp-highlight-box">
+            <strong>Jurisdiction:</strong> HimFrontier is operated from India and is governed by the <em>Digital Personal Data Protection Act, 2023 (DPDP Act)</em> and associated regulations. Where applicable, we also comply with GDPR for users in the European Economic Area.
+          </div>
+        </section>
+
+        <!-- ── 2. Information We Collect ── -->
+        <section class="pp-section" id="information-we-collect">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">02</span>
+            Information We Collect
+          </h2>
+          <p>We collect information to provide and improve our Service. The categories of data we may process are:</p>
+
+          <div class="pp-data-cards">
+            <div class="pp-data-card">
+              <div class="pp-data-card-icon pp-icon-orange">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div>
+                <h4>Newsletter Subscription</h4>
+                <p>Email address when you subscribe to our Intelligence Briefing newsletter.</p>
+              </div>
+            </div>
+            <div class="pp-data-card">
+              <div class="pp-data-card-icon pp-icon-red">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              </div>
+              <div>
+                <h4>Usage &amp; Analytics Data</h4>
+                <p>IP address, browser type, pages visited, referral source, and session duration via analytics tools.</p>
+              </div>
+            </div>
+            <div class="pp-data-card">
+              <div class="pp-data-card-icon pp-icon-dark">
+                <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+              </div>
+              <div>
+                <h4>Search Queries</h4>
+                <p>Search terms entered in the site search bar to help us understand what content our readers need.</p>
+              </div>
+            </div>
+            <div class="pp-data-card">
+              <div class="pp-data-card-icon pp-icon-orange">
+                <svg viewBox="0 0 24 24"><path d="M12 1a9 9 0 000 18A9 9 0 0012 1zm0 16a7 7 0 110-14 7 7 0 010 14zm.5-11H11v6l5.25 3.15.75-1.23-4.5-2.67V6z"/></svg>
+              </div>
+              <div>
+                <h4>Device &amp; Technical Data</h4>
+                <p>Operating system, device type, screen resolution, and language preferences collected automatically.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="pp-note">We do <strong>not</strong> require account registration and do not collect sensitive personal data such as Aadhaar numbers, financial details, or biometric data.</p>
+        </section>
+
+        <!-- ── 3. How We Use ── -->
+        <section class="pp-section" id="how-we-use">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">03</span>
+            How We Use Your Information
+          </h2>
+          <p>Your data is used solely for legitimate operational purposes:</p>
+          <ul class="pp-list">
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Newsletter delivery</strong> — sending our Intelligence Briefing to subscribers who have opted in.</span>
+            </li>
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Site performance</strong> — measuring traffic, identifying technical errors, and improving load speeds.</span>
+            </li>
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Content personalisation</strong> — understanding which defence, cyber, and geopolitical topics resonate with our readers.</span>
+            </li>
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Security &amp; fraud prevention</strong> — detecting and preventing abuse or malicious activity.</span>
+            </li>
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Legal compliance</strong> — meeting our obligations under Indian law and applicable international regulations.</span>
+            </li>
+          </ul>
+          <p>We do <strong>not</strong> sell, rent, or trade your personal information to any third party for commercial purposes.</p>
+        </section>
+
+        <!-- ── 4. Cookies ── -->
+        <section class="pp-section" id="cookies">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">04</span>
+            Cookies &amp; Tracking Technologies
+          </h2>
+          <p>We use cookies and similar technologies to operate and analyse our Service. The types we deploy:</p>
+
+          <div class="pp-table-wrapper">
+            <table class="pp-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Purpose</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="pp-badge pp-badge-green">Essential</span></td>
+                  <td>Session management, security tokens, basic site functionality</td>
+                  <td>Session</td>
+                </tr>
+                <tr>
+                  <td><span class="pp-badge pp-badge-blue">Analytics</span></td>
+                  <td>Aggregate traffic measurement, page performance, error logging</td>
+                  <td>Up to 12 months</td>
+                </tr>
+                <tr>
+                  <td><span class="pp-badge pp-badge-orange">Preferences</span></td>
+                  <td>Remembering user preferences such as language selection</td>
+                  <td>Up to 6 months</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>You may control cookies through your browser settings. Disabling certain cookies may affect site functionality. We do not use advertising or behavioural tracking cookies.</p>
+        </section>
+
+        <!-- ── 5. Sharing ── -->
+        <section class="pp-section" id="sharing">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">05</span>
+            Sharing Your Information
+          </h2>
+          <p>We do not sell or disclose personal data to third parties except in the following limited circumstances:</p>
+          <ul class="pp-list">
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Service providers</strong> — trusted vendors (email delivery, hosting, analytics) who process data strictly on our instructions under data processing agreements.</span>
+            </li>
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Legal obligations</strong> — when required by law, court order, or government authority under applicable Indian law.</span>
+            </li>
+            <li>
+              <span class="pp-list-dot"></span>
+              <span><strong>Business transfers</strong> — in the event of a merger or acquisition, data may transfer to the successor entity under equivalent protections.</span>
+            </li>
+          </ul>
+          <div class="pp-highlight-box pp-highlight-box--dark">
+            <strong>Our commitment:</strong> HimFrontier will never sell your email address or personal data to advertisers, political groups, or data brokers.
+          </div>
+        </section>
+
+        <!-- ── 6. Data Security ── -->
+        <section class="pp-section" id="data-security">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">06</span>
+            Data Security
+          </h2>
+          <p>We implement industry-standard security measures to protect your personal data:</p>
+          <ul class="pp-list">
+            <li><span class="pp-list-dot"></span><span>TLS/HTTPS encryption for all data in transit</span></li>
+            <li><span class="pp-list-dot"></span><span>Access controls limiting data access to authorised personnel only</span></li>
+            <li><span class="pp-list-dot"></span><span>Regular security audits and vulnerability assessments</span></li>
+            <li><span class="pp-list-dot"></span><span>Secure, encrypted database storage for subscriber information</span></li>
+          </ul>
+          <p>While we strive to protect your information, no method of internet transmission or electronic storage is 100% secure. We encourage users to report any suspected security vulnerabilities to <a href="mailto:security@himfrontier.com" class="pp-link">security@himfrontier.com</a>.</p>
+        </section>
+
+        <!-- ── 7. Your Rights ── -->
+        <section class="pp-section" id="your-rights">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">07</span>
+            Your Rights
+          </h2>
+          <p>Under the DPDP Act 2023 and applicable regulations, you have the following rights regarding your personal data:</p>
+
+          <div class="pp-rights-grid">
+            <div class="pp-right-item">
+              <div class="pp-right-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+              </div>
+              <h4>Right to Access</h4>
+              <p>Request a copy of the personal data we hold about you.</p>
+            </div>
+            <div class="pp-right-item">
+              <div class="pp-right-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              </div>
+              <h4>Right to Correction</h4>
+              <p>Request correction of inaccurate or incomplete personal data.</p>
+            </div>
+            <div class="pp-right-item">
+              <div class="pp-right-icon">
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              </div>
+              <h4>Right to Erasure</h4>
+              <p>Request deletion of your personal data where we have no legal basis to retain it.</p>
+            </div>
+            <div class="pp-right-item">
+              <div class="pp-right-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              </div>
+              <h4>Right to Opt-Out</h4>
+              <p>Unsubscribe from our newsletter at any time via the unsubscribe link in any email.</p>
+            </div>
+            <div class="pp-right-item">
+              <div class="pp-right-icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              </div>
+              <h4>Right to Withdraw Consent</h4>
+              <p>Withdraw consent for data processing at any time without affecting prior processing.</p>
+            </div>
+            <div class="pp-right-item">
+              <div class="pp-right-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+              </div>
+              <h4>Right to Grievance Redressal</h4>
+              <p>File a grievance with our Data Protection Officer (details below).</p>
+            </div>
+          </div>
+
+          <p>To exercise any of these rights, contact us at <a href="mailto:privacy@himfrontier.com" class="pp-link">privacy@himfrontier.com</a>. We will respond within 30 days as required by applicable law.</p>
+        </section>
+
+        <!-- ── 8. Third Party ── -->
+        <section class="pp-section" id="third-party">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">08</span>
+            Third-Party Links
+          </h2>
+          <p>Our Service may contain links to external websites including news agencies, government portals, and social media platforms. We are not responsible for the privacy practices of these external sites and encourage you to review their respective privacy policies. Our policy applies solely to information collected on himfrontier.com.</p>
+          <p>We embed content from YouTube for video coverage. YouTube's privacy policy governs any data they collect through embedded players.</p>
+        </section>
+
+        <!-- ── 9. Children ── -->
+        <section class="pp-section" id="children">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">09</span>
+            Children's Privacy
+          </h2>
+          <p>HimFrontier is a defence and geopolitical news platform intended for general audiences aged 18 and above. We do not knowingly collect personal data from individuals under the age of 18. If you believe a minor has provided personal information to us, please contact us immediately at <a href="mailto:privacy@himfrontier.com" class="pp-link">privacy@himfrontier.com</a> and we will promptly delete such data.</p>
+        </section>
+
+        <!-- ── 10. Changes ── -->
+        <section class="pp-section" id="changes">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">10</span>
+            Changes to This Policy
+          </h2>
+          <p>We may update this Privacy Policy from time to time to reflect changes in law, technology, or our data practices. When we do, we will revise the "Effective Date" at the top of this page. We encourage you to review this policy periodically.</p>
+          <p>For material changes that significantly affect how we process your personal data, we will notify newsletter subscribers via email prior to the change taking effect.</p>
+        </section>
+
+        <!-- ── 11. Contact ── -->
+        <section class="pp-section" id="contact">
+          <h2 class="pp-section-title">
+            <span class="pp-section-num">11</span>
+            Contact Us
+          </h2>
+          <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please reach out:</p>
+
+          <div class="pp-contact-card">
+            <div class="pp-contact-row">
+              <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+              <div>
+                <strong>HimFrontier</strong><br>
+                India
+              </div>
+            </div>
+            <div class="pp-contact-row">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <div>
+                <strong>Privacy enquiries:</strong>
+                <a href="mailto:privacy@himfrontier.com" class="pp-link">privacy@himfrontier.com</a>
+              </div>
+            </div>
+            <div class="pp-contact-row">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+              <div>
+                <strong>Data Protection Officer:</strong>
+                <a href="mailto:dpo@himfrontier.com" class="pp-link">dpo@himfrontier.com</a>
+              </div>
+            </div>
+          </div>
+
+          <p class="pp-effective">This policy is effective as of <strong>1 January 2026</strong>.</p>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+{% endblock %}
+
+{% block extra_scripts %}
+  <script src="{{ url_for('static', filename='js/privacy_policy.js') }}"></script>
+{% endblock %}
