@@ -2,28 +2,58 @@
   <img src="title.png" alt="Himfrontier">
 </p>
 
-A news platform covering Indian Defence, Cyber Security and World Affairs, built with Flask, SQLAlchemy and PostgreSQL (Neon).
+**HimFrontier** is a dynamic news and information platform designed to bring together the latest updates and insights on Indian Defence, Cybersecurity, and World Affairs.
 
+The platform provides an organized space for exploring **defence developments, cybersecurity trends, international news, and informative content** through an interactive web interface.
+
+---
 ## Features
 
-- Home page with top stories, photo strip, globe facts, expert voices and videos
-- Section pages for Indian Defence (Army, Navy, Air Force, DRDO), Cyber and World news
-- Article pages and site search with suggestions
-- Admin panel for managing content, with image uploads via Cloudinary
-- Contact form with email notifications and replies (SMTP)
-- Newsletter signup via Mailchimp
-- Rate limiting and expiring admin sessions
+- Indian Defence: Explore news and updates related to the Indian Army, Navy, Air Force, and DRDO.
+- Cybersecurity: Stay informed about cybersecurity developments, threats, and emerging technologies.
+- World News: Access international news and updates on global affairs.
+- Trending News: Discover trending and important articles.
+- Interactive Globe: Explore geographical information and interesting facts.
+- Expert Voices: Read insights and perspectives from experts.
+- YouTube Integration: Display relevant video content using the YouTube Data API.
+- Smart Search: Search news articles with autocomplete suggestions.
+- Newsletter Subscription: Subscribe to receive updates.
+- Contact System: Submit queries and receive email responses.
+- Admin Dashboard: Manage articles, news categories, submissions, images, and other website content.
 
-## Tech stack
+---
+## Tech Stack
 
-| Layer | Used |
-|---|---|
-| Backend | Python, Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-Limiter, Flask-CORS |
-| Database | PostgreSQL (Neon) |
-| Frontend | Jinja2 templates, vanilla JavaScript, CSS |
-| Services | YouTube Data API v3, Cloudinary, Mailchimp, SMTP |
+| Category             | Technologies                    |
+|----------------------|---------------------------------|
+| Backend              | Python, Flask                   |
+| Frontend             | HTML5, CSS3, JavaScript         |
+| Database             | PostgreSQL (Neon DB)            |
+| ORM                  | SQLAlchemy                      |
+| Database Migrations  | Flask-Migrate, Alembic          |
+| APIs                 | YouTube Data API v3             |
+| Image Hosting        | Cloudinary                      |
+| Email Services       | SMTP                            |
+| Security             | Admin Authentication, Flask-Limiter, CORS |
 
-## Getting started
+---
+## Project structure
+
+```
+├── run.py               # Entry point
+├── app/
+│   ├── __init__.py      # App factory, admin login, image upload
+│   ├── blueprints/      # Routes
+│   ├── services/        # Business logic and database queries
+│   ├── models/          # SQLAlchemy models
+│   ├── templates/       # Jinja2 templates
+│   └── static/          # CSS, JS, images
+├── migrations/          # Alembic scripts
+└── migrations_sql/      # Older SQL files, for reference
+```
+
+---
+## Installation & Setup
 
 ### Prerequisites
 
@@ -77,6 +107,7 @@ python run.py
 
 Open http://localhost:5000. The admin panel is at `/login`. A new database is empty, so add content there.
 
+---
 ## Environment variables
 
 | Variable | Purpose |
@@ -94,30 +125,7 @@ Open http://localhost:5000. The admin panel is at `/login`. A new database is em
 | `MAILCHIMP_API_KEY`, `MAILCHIMP_LIST_ID`, `MAILCHIMP_SERVER` | Newsletter |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `CONTACT_EMAIL_TO` | Contact emails |
 
-## Deployment
-
-```bash
-pip install gunicorn
-gunicorn run:app --bind 0.0.0.0:8000
-```
-
-Set the environment variables on your host. With more than one worker, set `REDIS_URL`, otherwise admin sessions are not shared between workers.
-
-## Project structure
-
-```
-├── run.py               # Entry point
-├── app/
-│   ├── __init__.py      # App factory, admin login, image upload
-│   ├── blueprints/      # Routes
-│   ├── services/        # Business logic and database queries
-│   ├── models/          # SQLAlchemy models
-│   ├── templates/       # Jinja2 templates
-│   └── static/          # CSS, JS, images
-├── migrations/          # Alembic scripts
-└── migrations_sql/      # Older SQL files, for reference
-```
-
+---
 ## API
 
 ### Public
@@ -147,7 +155,13 @@ Log in with `POST /api/admin/login`, which sets an `admin_session` cookie used b
 | `/api/admin/contact` | Read, delete and reply to submissions |
 | `/api/admin/upload-image` | Upload to Cloudinary |
 
-## Known issues
+---
+## Conclusion
 
-- `flask db upgrade` does not work with the current migration scripts. Use `db.create_all()` as above.
-- `requirements.txt` does not list a PostgreSQL driver, which is why step 1 installs one separately.
+HimFrontier aims to make defence, cybersecurity, and global affairs information accessible through a unified and interactive platform. Stay informed, explore global developments, and stay ahead.
+
+<h5 align="center">
+  🛡️ <span style="color:#FF7A18;">HimFrontier</span>
+  <span style="color:#2196F3;">— Stay Informed.</span>
+  <span style="color:#00C9A7;">Stay Ahead.</span> 🌍
+</h5>
